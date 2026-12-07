@@ -26,17 +26,17 @@ body{background:#fbfaf7;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-ser
 #gl{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:manipulation}
 .mark{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:8px;color:#5a46d6;font:600 13px/1.1 Inter;z-index:5;pointer-events:none}
 .mark svg{width:26px;height:26px}
-.head{position:absolute;inset:clamp(36px,7vh,72px) 0 auto;text-align:center;padding:0 20px;z-index:4;pointer-events:none;transition:opacity .45s var(--ease-out) .55s,transform .55s var(--ease-out) .55s,filter .45s var(--ease-out) .55s}
+.head{position:absolute;inset:clamp(52px,10vh,104px) 0 auto;text-align:center;padding:0 20px;z-index:4;pointer-events:none;transition:opacity .45s var(--ease-out) .55s,transform .55s var(--ease-out) .55s,filter .45s var(--ease-out) .55s}
 .head .nm,.head p{transition:opacity .6s var(--ease-out),transform .7s var(--ease-out),filter .6s var(--ease-out);@starting-style{opacity:0;transform:translateY(10px);filter:blur(6px)}}
 .head p{transition-delay:.12s}
-.embed .head{inset:clamp(112px,15vh,150px) 0 auto}
+.embed .head{inset:clamp(124px,18vh,176px) 0 auto}
 .embed .bar{bottom:clamp(96px,13vh,130px)}
 #gl{transition:opacity .8s var(--ease-out);@starting-style{opacity:0}}
 .stage:is(.open,.reading,.photo) .head{opacity:0;transform:translateY(-12px);filter:blur(4px);transition:opacity .2s var(--ease-out),transform .25s var(--ease-out),filter .2s var(--ease-out)}
 .nm{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);flex-wrap:wrap}
 h1{font:700 clamp(24px,2.5vw,34px)/1.1 "Bricolage Grotesque",Inter,sans-serif;font-variation-settings:"opsz" 96;margin:0;color:#3d1f78;letter-spacing:-.02em}
 .pill{font:700 clamp(12px,1.05vw,15px)/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2f1466;background:#dccdfb;border:1.5px solid #c3aef5;padding:.7em 1.2em;border-radius:999px;white-space:nowrap}
-.head p{margin:.22em auto 0;max-width:none;color:#3d1f78;font:500 clamp(30px,4.4vw,62px)/1.04 "Bricolage Grotesque",Inter,sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.035em;text-wrap:balance}
+.head p{margin:.22em auto 0;max-width:none;color:#3d1f78;font:500 clamp(24px,3.1vw,44px)/1.08 "Bricolage Grotesque",Inter,sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.035em;text-wrap:balance}
 .tip{position:absolute;z-index:7;pointer-events:none;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper2);font:600 12.5px Inter;white-space:nowrap;opacity:0;transform:translate(-50%,-150%) scale(.96);transform-origin:50% 100%;transition:opacity .125s var(--ease-out),transform .125s var(--ease-out)}
 .tip.instant{transition-duration:0ms}
 .tip.on{opacity:1;transform:translate(-50%,-170%) scale(1)}
@@ -764,7 +764,7 @@ booth.addEventListener('click',e=>{if(e.target===booth)closeBooth()});
 const bf=document.getElementById('boothFile');document.getElementById('bMine').onclick=()=>bf.click();
 bf.onchange=()=>{const fs=[...bf.files].slice(0,4);if(!fs.length)return;boothPhotos=fs.map(f=>URL.createObjectURL(f));fillStrip();bf.value=''};
 /* ---------------- resize + loop ---------------- */
-let LENS_S=0;function lensFit(){const w=stage.clientWidth,h=stage.clientHeight,hd=document.querySelector('.head');if(!hd||!h)return;const b=hd.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;LENS_S=Math.min(.5,Math.max(0,b+22-h*(w<600?.39:.17))*2/h)}
+let LENS_S=0;function lensFit(){const w=stage.clientWidth,h=stage.clientHeight,hd=document.querySelector('.head');if(!hd||!h)return;const b=hd.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;LENS_S=Math.min(.5,Math.max(0,b+Math.max(40,h*.07)-h*(w<600?.39:.17))*2/h)}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;lensFit();renderer.setSize(w,h,false);camera.aspect=w/h;
   const nar=w<600;VIEW.desk.pos.set(nar?.5:0,nar?5.6:4.4,nar?15:12.4);const aim=new THREE.Vector3(nar?.7:0,nar?1.6:.7,nar?-.8:-.6);
   VIEW.desk.look.set(aim.x,VIEW.desk.pos.y,aim.z);VIEW.desk.pitch=Math.atan2(VIEW.desk.pos.y-aim.y,Math.hypot(VIEW.desk.pos.x-aim.x,VIEW.desk.pos.z-aim.z));VIEW.desk.aim=aim;
