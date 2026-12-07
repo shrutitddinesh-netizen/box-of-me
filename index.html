@@ -764,7 +764,8 @@ booth.addEventListener('click',e=>{if(e.target===booth)closeBooth()});
 const bf=document.getElementById('boothFile');document.getElementById('bMine').onclick=()=>bf.click();
 bf.onchange=()=>{const fs=[...bf.files].slice(0,4);if(!fs.length)return;boothPhotos=fs.map(f=>URL.createObjectURL(f));fillStrip();bf.value=''};
 /* ---------------- resize + loop ---------------- */
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+let LENS_S=0;function lensFit(){const w=stage.clientWidth,h=stage.clientHeight,hd=document.querySelector('.head');if(!hd||!h)return;const b=hd.getBoundingClientRect().bottom-stage.getBoundingClientRect().top;LENS_S=Math.min(.5,Math.max(0,b+22-h*(w<600?.39:.17))*2/h)}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;lensFit();renderer.setSize(w,h,false);camera.aspect=w/h;
   const nar=w<600;VIEW.desk.pos.set(nar?.5:0,nar?5.6:4.4,nar?15:12.4);const aim=new THREE.Vector3(nar?.7:0,nar?1.6:.7,nar?-.8:-.6);
   VIEW.desk.look.set(aim.x,VIEW.desk.pos.y,aim.z);VIEW.desk.pitch=Math.atan2(VIEW.desk.pos.y-aim.y,Math.hypot(VIEW.desk.pos.x-aim.x,VIEW.desk.pos.z-aim.z));VIEW.desk.aim=aim;
   if(!busy){cam.pos.copy(VIEW.desk.pos);cam.look.copy(VIEW.desk.look);cam.pitch=VIEW.desk.pitch}
@@ -800,10 +801,10 @@ function frame(){timer.update();const dt=Math.min(timer.getDelta(),.05),t=timer.
   S.camZ.to=(mode==='desk'&&!busy&&hovered&&!reduce)?1:0;S.camZ.step(dt);if(hovered&&Z[hovered]){Z[hovered].getWorldPosition(HP);HP.y+=.9}
   const cz=S.camZ.x;EP.copy(cam.pos).lerp(HP,.075*cz);EL.copy(cam.look).add(EV.subVectors(EP,cam.pos));EL.x+=(HP.x-EL.x)*.1*cz;
   camera.fov=cam.fov;camera.up.copy(cam.up);camera.position.copy(EP);camera.lookAt(EL);camera.updateProjectionMatrix();
-  camera.projectionMatrix.elements[9]=-Math.tan(cam.pitch)/Math.tan(THREE.MathUtils.degToRad(cam.fov/2));camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  camera.projectionMatrix.elements[9]=-Math.tan(cam.pitch)/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))+LENS_S;camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   renderer.render(scene,camera)}
 renderItems();resize();
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>Promise.all(['112px "Instrument Serif"','100px "DM Serif Display"','80px Lobster','80px "Bowlby One"','80px "Erica One"','600 30px Inter','700 54px Caveat'].map(f=>document.fonts.load(f).catch(()=>{})))).then(()=>{drawResume();drawBox()});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>Promise.all(['112px "Instrument Serif"','100px "DM Serif Display"','80px Lobster','80px "Bowlby One"','80px "Erica One"','600 30px Inter','700 54px Caveat'].map(f=>document.fonts.load(f).catch(()=>{})))).then(()=>{drawResume();drawBox();lensFit()});
 drawResume();
 renderer.setAnimationLoop(frame);
 }
