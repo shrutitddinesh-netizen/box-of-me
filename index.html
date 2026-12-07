@@ -29,6 +29,7 @@ body{background:#fbfaf7;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-ser
 .head{position:absolute;inset:clamp(8px,2vh,24px) 0 auto;text-align:center;padding:0 20px;z-index:4;pointer-events:none;transition:opacity .45s var(--ease-out) .55s,transform .55s var(--ease-out) .55s,filter .45s var(--ease-out) .55s}
 .head .nm,.head p{transition:opacity .6s var(--ease-out),transform .7s var(--ease-out),filter .6s var(--ease-out);@starting-style{opacity:0;transform:translateY(10px);filter:blur(6px)}}
 .head p{transition-delay:.12s}
+.embed .head{inset:clamp(84px,11vh,104px) 0 auto}
 #gl{transition:opacity .8s var(--ease-out);@starting-style{opacity:0}}
 .stage:is(.open,.reading,.photo) .head{opacity:0;transform:translateY(-12px);filter:blur(4px);transition:opacity .2s var(--ease-out),transform .25s var(--ease-out),filter .2s var(--ease-out)}
 .nm{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);flex-wrap:wrap}
@@ -66,7 +67,7 @@ h1{font:700 clamp(40px,5.2vw,68px)/1.05 "Bricolage Grotesque",Inter,sans-serif;f
 .stage:is(.open,.reading) .note{opacity:1}
 @media(max-width:600px){.stage{margin:0;height:100dvh;border-radius:0}.note{top:auto;bottom:74px;right:0;left:0;text-align:center}.btn{padding:0 14px;font-size:13.5px}}
 </style>
-<main class="stage" id="stage">
+<main class="stage" id="stage"><script>try{if(window.self!==window.top||/[?&]embed/.test(location.search))document.currentScript.parentNode.classList.add("embed")}catch(e){document.currentScript.parentNode.classList.add("embed")}</script>
   <canvas id="gl" aria-label="An illustrated room with a box, a plant, a lamp and a letter"></canvas>
   <header class="head">
     <div class="nm"><h1>Shruti Dinesh</h1><span class="pill">Product Designer</span></div>
