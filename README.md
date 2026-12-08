@@ -14,6 +14,7 @@ This repository holds the interactive pieces built for the portfolio at designed
 | `framer/PlaygroundDeck.tsx` | Framer code component for the playground section: the photo deck between ( ) brackets that flicks through on scroll before the contact footer zoom. |
 | `framer/AboutHeadline.tsx` | Framer code component for the About headline ("I'm shruti" pill, handwritten Product Designer lines, Bricolage intro). |
 | `framer/custom-code/` | Site-wide custom code added in Framer: the spinning denim-star cursor and Lenis smooth scroll. |
+| `previous-hero/` | Screenshot, restore steps and asset list for the notebook hero that the box replaced. |
 | `prototypes/playground/` | Standalone prototype of the playground deck idea (sky background version), kept for reference. |
 
 ## Updating the hero
