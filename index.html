@@ -63,7 +63,7 @@ h1{font:400 clamp(26px,2.7vw,38px)/1.5 "Homemade Apple",cursive;margin:0 0 -.25e
 .cartbg::after{content:"";position:absolute;top:5%;bottom:-30px;left:-30px;right:-30px;background:url(cart/rainbow.jpg) center/cover;filter:blur(8px) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
 .open .cartbg{opacity:1;transition:opacity .6s var(--ease-out) .55s}
 .cart{position:absolute;left:50%;top:57%;height:min(86vh,132vw);width:auto;z-index:3;pointer-events:none;opacity:0;transform:translate(-50%,-46%) rotate(-26deg) scale(.92);filter:drop-shadow(0 26px 30px rgba(80,30,60,.3));transition:opacity .2s var(--ease-out),transform .3s var(--ease-out)}
-.cartTitle{position:absolute;left:0;right:0;bottom:clamp(84px,15vh,150px);z-index:5;margin:0;text-align:center;pointer-events:none;color:#111;font:500 clamp(40px,7.4vw,112px)/1 "Bricolage Grotesque",Inter,sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.04em;text-shadow:0 1px 2px rgba(255,255,255,.7),0 4px 26px rgba(255,255,255,.75);opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),filter .3s var(--ease-out)}
+.cartTitle{position:absolute;left:0;right:0;bottom:clamp(84px,15vh,150px);z-index:5;margin:0;text-align:center;pointer-events:none;color:#111;font:500 clamp(40px,7.4vw,112px)/1 "Bricolage Grotesque",Inter,sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.04em;text-shadow:none;opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),filter .3s var(--ease-out)}
 .cartTitle .co{font:400 .62em/1 "Homemade Apple",cursive;letter-spacing:0;display:inline-block;transform:translateY(-.08em) rotate(-4deg);margin-right:.12em}
 .open .cartTitle{opacity:1;transform:none;filter:none;transition:opacity .7s var(--ease-out) 1.55s,transform .9s cubic-bezier(.22,1,.36,1) 1.55s,filter .7s var(--ease-out) 1.55s}
 @media (max-width:600px){.cartTitle{bottom:96px;font-size:clamp(34px,11vw,52px)}.cartTitle .mw{display:block}}
@@ -210,7 +210,7 @@ const CART=[
  ['earphones','On repeat','Wired earphones, never lost.',-.02,.4,32,.55],
  ['star','Gold star','A little stitched star for good days.',-.46,-.5,-34,.4],
  ['pin','Accessories','A chain pin that goes on every jacket.',-.27,.12,14,.46],
- ['sneaker','On my feet','Silver sneakers that go with everything.',.1,-.5,-14,.95]];
+ ['sneaker','On my feet','Silver sneakers that go with everything.',.06,-.34,-12,.82]];
 ITEMS.splice(0,ITEMS.length,...CART.map(([f,t,n,x,y,r,s])=>({k:t,t,n,img:'cart/'+f+'.webp',cut:true,slot:[x,y,r],s})));
 
 
@@ -830,7 +830,8 @@ renderer.setAnimationLoop(frame);
 // pause the 3D loop while the room is off-screen (big win when embedded in the portfolio)
 try{let onScr=true;new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==onScr){onScr=v;renderer.setAnimationLoop(v?frame:null)}},{threshold:0}).observe(stage)}catch(e){}
 // when embedded, hand wheel scrolling to the parent page so its smooth scroll (Lenis) keeps working over the hero
-if(stage.classList.contains('embed')&&window.parent!==window){addEventListener('wheel',e=>{if(e.ctrlKey)return;for(let n=e.target;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return}e.preventDefault();window.parent.postMessage({sdWheel:[e.deltaX,e.deltaY,e.deltaMode]},'*')},{passive:false})}
+if(stage.classList.contains('embed')&&window.parent!==window){let fwd=false;addEventListener('message',m=>{if(m.data&&m.data.sdLenis)fwd=true});try{window.parent.postMessage({sdHello:1},'*')}catch(e){}
+addEventListener('wheel',e=>{if(e.ctrlKey||!fwd)return;for(let n=e.target;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return}e.preventDefault();window.parent.postMessage({sdWheel:[e.deltaX,e.deltaY,e.deltaMode]},'*')},{passive:false})}
 }
 </script>
 <style>@media (pointer:fine){html,body,body *{cursor:none!important}}#starCur{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s;will-change:transform}</style>
