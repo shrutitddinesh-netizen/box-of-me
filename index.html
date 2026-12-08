@@ -32,6 +32,7 @@ body{background:#fbfaf7;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-ser
 .embed .head{inset:clamp(124px,18vh,176px) 0 auto}
 .embed .bar{bottom:clamp(64px,8vh,88px)}
 .embed.stage{background:#fcfdf8}
+html,body,body *{cursor:url(cursor-star.png) 20 20,auto!important}
 .embed #gl{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent 100%)}
 #gl{transition:opacity .8s var(--ease-out);@starting-style{opacity:0}}
 .stage:is(.open,.reading,.photo) .head{opacity:0;transform:translateY(-12px);filter:blur(4px);transition:opacity .2s var(--ease-out),transform .25s var(--ease-out),filter .2s var(--ease-out)}
