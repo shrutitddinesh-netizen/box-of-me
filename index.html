@@ -822,6 +822,10 @@ renderItems();resize();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>Promise.all(['112px "Instrument Serif"','100px "DM Serif Display"','80px Lobster','80px "Bowlby One"','80px "Erica One"','600 30px Inter','700 54px Caveat'].map(f=>document.fonts.load(f).catch(()=>{})))).then(()=>{drawResume();drawBox();lensFit()});
 drawResume();
 renderer.setAnimationLoop(frame);
+// pause the 3D loop while the room is off-screen (big win when embedded in the portfolio)
+try{let onScr=true;new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v!==onScr){onScr=v;renderer.setAnimationLoop(v?frame:null)}},{threshold:0}).observe(stage)}catch(e){}
+// when embedded, hand wheel scrolling to the parent page so its smooth scroll (Lenis) keeps working over the hero
+if(stage.classList.contains('embed')&&window.parent!==window){addEventListener('wheel',e=>{if(e.ctrlKey)return;for(let n=e.target;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1)return}e.preventDefault();window.parent.postMessage({sdWheel:[e.deltaX,e.deltaY,e.deltaMode]},'*')},{passive:false})}
 }
 </script>
 <style>@media (pointer:fine){html,body,body *{cursor:none!important}}#starCur{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s;will-change:transform}</style>
