@@ -1,0 +1,11 @@
+<!-- Framer site settings → Custom code → End of <body> (all pages): spinning denim star cursor -->
+<style>@media (pointer:fine){html,body,body *{cursor:none!important}}#starCur{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s;will-change:transform}</style>
+<script>(function(){if(!matchMedia('(pointer:fine)').matches||document.getElementById('starCur'))return;
+var c=document.createElement('img');c.id='starCur';c.alt='';c.src='https://shrutitddinesh-netizen.github.io/box-of-me/cursor-star.png';document.body.appendChild(c);
+var x=-99,y=-99,lx=null,ly=null,a=0,v=0,raf=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){raf=0;c.style.transform='translate('+x+'px,'+y+'px) rotate('+a+'deg)';}
+function loop(){if(v>0.05&&!still){a+=v;v*=0.9;}draw();if(v>0.05)raf=requestAnimationFrame(loop);}
+addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;c.style.opacity=1;
+if(lx!==null){var d=Math.hypot(x-lx,y-ly);v=Math.min(v+d*0.12,14);}lx=x;ly=y;if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget){c.style.opacity=0;lx=null}});
+addEventListener('blur',function(){c.style.opacity=0;lx=null});})();</script>

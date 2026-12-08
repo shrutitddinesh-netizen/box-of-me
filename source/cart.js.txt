@@ -1,0 +1,13 @@
+const CART=[
+ ['paddles','Pickleball','Weekend pickleball, pink paddles only.',-.2,-.3,-24,1.0],
+ ['book','Currently reading','The Hypnotist, by Lars Kepler. Read it with the lights on.',.17,-.27,16,.62],
+ ['pack','Filter coffee','South Indian filter coffee, every single morning.',.3,-.02,-18,.62],
+ ['ramen','Late-night snack','Carbo buldak, always.',-.14,-.06,14,.95],
+ ['bowl','Comfort food','A big, bright burrito bowl.',.04,.16,-9,.8],
+ ['bottle2','Cold coffee','Classic cold coffee for the commute.',.33,.26,22,.38],
+ ['pocket','Denim days','A favourite pocket, patched and pinned.',-.28,.36,-20,.62],
+ ['earphones','On repeat','Wired earphones, never lost.',-.02,.4,32,.55],
+ ['star','Gold star','A little stitched star for good days.',-.46,-.5,-34,.4],
+ ['pin','Accessories','A chain pin that goes on every jacket.',-.27,.12,14,.46],
+ ['sneaker','On my feet','Silver sneakers that go with everything.',.06,-.34,-12,.82]];
+ITEMS.splice(0,ITEMS.length,...CART.map(([f,t,n,x,y,r,s])=>({k:t,t,n,img:'cart/'+f+'.webp',cut:true,slot:[x,y,r],s})));
