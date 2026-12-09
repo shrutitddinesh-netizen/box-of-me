@@ -102,7 +102,7 @@ h1{font:400 clamp(26px,2.7vw,38px)/1.5 "Homemade Apple",cursive;margin:0 0 -.25e
 <div class="flash" id="flash"></div>
 <div class="booth" id="booth" role="dialog" aria-modal="true" aria-label="Photobooth strip">
   <div class="booth-in"><div class="strip" id="strip"></div>
-  <div class="booth-bar"><button class="btn solid" id="bAgain" type="button">Take another</button><button class="btn" id="bMine" type="button">Use my photos</button><button class="btn" id="bBoothBack" type="button">Back to the room</button><input type="file" id="boothFile" accept="image/*" multiple hidden></div></div>
+  <div class="booth-bar"><button class="btn solid" id="bAgain" type="button">Take another</button><button class="btn" id="bBoothBack" type="button">Back to the room</button></div></div>
 </div>
 
   <div id="items"></div>
@@ -517,29 +517,33 @@ function drawResume(){
   x.fillStyle='#fdfcf8';x.fillRect(0,0,w,h);
   x.fillStyle=R;x.fillRect(0,0,w,14);
   const serif=s=>`${s}px "Instrument Serif", Georgia, serif`,sans=(s,wt=400)=>`${wt} ${s}px Inter, system-ui, sans-serif`;
-  x.fillStyle=K;x.font=serif(112);x.fillText('Sam Rivera',96,200);
-  x.fillStyle='#5a46d6';x.font=sans(30,600);x.fillText('Product designer · interaction & motion',100,256);
-  x.fillStyle='#6b6680';x.font=sans(24);x.fillText('sam@example.com   ·   portfolio.example   ·   Open to remote work',100,304);
-  x.textAlign='right';x.fillStyle=R;x.font=sans(20,600);x.fillText('Sample résumé',w-96,200);x.textAlign='left';
-  let y=380;
-  const rule=()=>{x.fillStyle='rgba(236,134,191,.35)';x.fillRect(96,y,w-192,2);y+=56};
-  const head=t=>{x.fillStyle=R;x.font=sans(22,700);x.fillText(t.toUpperCase(),96,y);y+=46};
+  x.fillStyle=K;x.font=serif(108);x.fillText('Shruti Dinesh',96,180);
+  x.fillStyle='#5a46d6';x.font=sans(29,600);x.fillText('Product designer · B2B SaaS, AI & CRM',100,232);
+  x.fillStyle='#6b6680';x.font=sans(22);x.fillText('dineshshruti717@gmail.com   ·   designedbyshruti.com   ·   linkedin.com/in/shrutidinesh',100,276);
+  x.textAlign='right';x.fillStyle=R;x.font=sans(20,600);x.fillText('Bangalore, India',w-96,180);x.textAlign='left';
+  let y=322;
+  const rule=()=>{x.fillStyle='rgba(236,134,191,.35)';x.fillRect(96,y,w-192,2);y+=40};
+  const head=t=>{x.fillStyle=R;x.font=sans(21,700);x.fillText(t.toUpperCase(),96,y);y+=40};
   const wrap=(t,f,lh,max=w-192,ind=96,col='#3a3650')=>{x.font=f;x.fillStyle=col;let line='';for(const wd of t.split(' ')){const tst=line?line+' '+wd:wd;if(x.measureText(tst).width>max&&line){x.fillText(line,ind,y);y+=lh;line=wd}else line=tst}if(line){x.fillText(line,ind,y);y+=lh}};
   rule();head('Profile');
-  wrap('Designer who likes the small moments: the press of a button, the way a drawer settles. Eight years shaping products for studios and start-ups, from first sketch to shipped code.',sans(27),42);
-  y+=26;rule();head('Experience');
-  [['Senior Product Designer','Northwind Studio','2023 — now',['Lead design for a booking platform used by 2M travellers a month.','Built the motion system and its documentation; cut handoff time by a third.']],
-   ['Product Designer','Fable & Co.','2020 — 2023',['Designed the mobile app from zero to launch, then grew it to a team of four.','Ran weekly research sessions with real customers.']],
-   ['Design Intern','Paperplane Labs','2019',['Prototyped onboarding flows in Framer and tested them in the field.']]]
-  .forEach(([role,co,when,pts])=>{x.fillStyle=K;x.font=serif(44);x.fillText(role,96,y);x.textAlign='right';x.fillStyle='#6b6680';x.font=sans(24,500);x.fillText(when,w-96,y);x.textAlign='left';y+=40;
-    x.fillStyle=R;x.font=sans(24,600);x.fillText(co,96,y);y+=44;
-    pts.forEach(p=>{x.fillStyle=R;x.beginPath();x.arc(108,y-9,5,0,7);x.fill();wrap(p,sans(25),38,w-240,132)});y+=22});
-  rule();head('Skills');
-  const skills=['Interaction design','Prototyping','Motion','Figma','Framer','HTML / CSS / JS','Three.js','User research'];
-  let sx=96;x.font=sans(23,500);skills.forEach(s=>{const tw=x.measureText(s).width+44;if(sx+tw>w-96){sx=96;y+=62}x.strokeStyle=R;x.lineWidth=2;x.beginPath();x.roundRect(sx,y-34,tw,48,24);x.stroke();x.fillStyle=K;x.fillText(s,sx+22,y);sx+=tw+14});
-  y+=78;rule();head('Education');
-  x.fillStyle=K;x.font=serif(40);x.fillText('B.Des, Communication Design',96,y);x.textAlign='right';x.fillStyle='#6b6680';x.font=sans(24,500);x.fillText('2015 — 2019',w-96,y);x.textAlign='left';
-  x.fillStyle=R;x.font='700 54px Caveat, cursive';x.fillText('— Sam',w-300,h-90);
+  wrap('Product designer with 3+ years simplifying data-heavy workflows across B2B SaaS, AI, CRM and the web. I design end to end, from research to shipped systems, and care about the small moments that make complex tools feel simple.',sans(25),38);
+  y+=16;rule();head('Experience');
+  [['Product Designer','MsgKart · Conversational AI SaaS','2024 — now',['Designed the omnichannel engagement platform from 0→1, from discovery to high-fidelity.','Collections platform: collection rate up 35%; design system cut handoff by 25%.','Redesigned enterprise CRM and marketing journeys: lead conversion up 30%.']],
+   ['Design Consultant','Agastya International Foundation','2025 — now',['Teacher-training workshop deck, brochures and posters for outreach across 18+ states.']],
+   ['User Interface Designer','IIT Kanpur','2023 — 2024',['Reworked IA and navigation: 20% less cognitive load, 20% more engagement.']],
+   ['User Experience Designer','Tata Elxsi','2023',['HMI concepts for robotaxi infotainment, validated with 50+ user interviews.']],
+   ['UI / UX Designer','Invenics','2022',['50+ wireframes for an enterprise document-extraction platform.']]]
+  .forEach(([role,co,when,pts])=>{x.fillStyle=K;x.font=serif(42);x.fillText(role,96,y);x.textAlign='right';x.fillStyle='#6b6680';x.font=sans(23,500);x.fillText(when,w-96,y);x.textAlign='left';y+=36;
+    x.fillStyle=R;x.font=sans(23,600);x.fillText(co,96,y);y+=38;
+    pts.forEach(p=>{x.fillStyle=R;x.beginPath();x.arc(108,y-8,5,0,7);x.fill();wrap(p,sans(23),34,w-240,132)});y+=10});
+  y+=4;rule();head('Skills');
+  const skills=['Product design','User research','Design systems','Prototyping','Information architecture','Figma','Spline','HTML / CSS / JS','GSAP'];
+  let sx=96;x.font=sans(22,500);skills.forEach(s=>{const tw=x.measureText(s).width+42;if(sx+tw>w-96){sx=96;y+=58}x.strokeStyle=R;x.lineWidth=2;x.beginPath();x.roundRect(sx,y-32,tw,46,23);x.stroke();x.fillStyle=K;x.fillText(s,sx+21,y);sx+=tw+12});
+  y+=64;rule();head('Education');
+  x.fillStyle=K;x.font=serif(38);x.fillText('B.Des, Product Design',96,y);x.textAlign='right';x.fillStyle='#6b6680';x.font=sans(23,500);x.fillText('2019 — 2023',w-96,y);x.textAlign='left';y+=36;
+  x.fillStyle=R;x.font=sans(23,600);x.fillText('Unitedworld Institute of Design, Gandhinagar',96,y);
+  window.__resumeEnd=y;
+  x.fillStyle=R;x.font='700 54px Caveat, cursive';x.textAlign='right';x.fillText('— Shruti',w-96,Math.min(h-56,y+96));x.textAlign='left';
   resumeTex.needsUpdate=true;
 }
 
@@ -702,10 +706,10 @@ const STAR='<path d="M80 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><path d="
 const HEART='<path d="M78 74c-6-4-10-7-10-11a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 11z" fill="#ec86bf"/>';
 const PEACE='<path d="M14 92V70l-3-10m3 10l4-11" stroke="#fbf1e6" stroke-width="5" stroke-linecap="round" fill="none"/>';
 const POSES=[FACE('#a6c0ee','#dcd3f6',E.dot,Mo.smile,STAR),FACE('#f3cbf3','#dcd0fb',E.shades,Mo.grin),FACE('#bccff3','#f8d5f6',E.wink,Mo.tongue,HEART),FACE('#dcd3f6','#a6c0ee',E.happy,Mo.o,PEACE+STAR),FACE('#f8d5f6','#bccff3',E.happy,Mo.grin,HEART)];
-let boothPhotos=[];
-function fillStrip(){const pick=[...POSES].sort(()=>Math.random()-.5).slice(0,4);
+const boothPhotos=[1,2,3,4].map(i=>`booth/shruti-${i}.jpg`);boothPhotos.forEach(u=>{const im=new Image();im.src=u});
+function fillStrip(){const pick=boothPhotos;
   const now=new Date(),date=now.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  strip.innerHTML=pick.map((p,i)=>`<div class="shot" style="--d:${(.15+i*.22).toFixed(2)}s">${boothPhotos[i]?`<img src="${boothPhotos[i]}" alt="">`:p}</div>`).join('')+`<p class="cap">photobooth · ${esc(date)}</p>`;
+  strip.innerHTML=pick.map((p,i)=>`<div class="shot" style="--d:${(.15+i*.22).toFixed(2)}s"><img src="${p}" alt="Shruti, photobooth shot ${i+1}"></div>`).join('')+`<p class="cap">photobooth · ${esc(date)}</p>`;
   strip.classList.remove('dev');void strip.offsetWidth;strip.classList.add('dev')}
 async function takePhoto(){if(busy||mode!=='desk')return;busy=true;mode='photo';setHover(null);
   S.press.v=-9;
@@ -721,8 +725,6 @@ async function closeBooth(){if(mode!=='photo'||busy)return;busy=true;stage.class
 document.getElementById('bAgain').onclick=()=>{if(!reduce)flashEl.animate([{opacity:0},{opacity:.85,offset:.15},{opacity:0}],{duration:380,easing:'ease-out'});S.press.v=-9;fillStrip()};
 document.getElementById('bBoothBack').onclick=closeBooth;
 booth.addEventListener('click',e=>{if(e.target===booth)closeBooth()});
-const bf=document.getElementById('boothFile');document.getElementById('bMine').onclick=()=>bf.click();
-bf.onchange=()=>{const fs=[...bf.files].slice(0,4);if(!fs.length)return;boothPhotos=fs.map(f=>URL.createObjectURL(f));fillStrip();bf.value=''};
 /* ---------------- resize + loop ---------------- */
 let LENS_S=0,floorFit=true;const FV=new THREE.Vector3(),FB=new THREE.Box3();
 function fitFloor(){const w=stage.clientWidth,h=stage.clientHeight,hd=document.querySelector('.head');if(!hd||!h)return;
