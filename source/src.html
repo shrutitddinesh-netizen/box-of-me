@@ -706,7 +706,7 @@ const STAR='<path d="M80 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><path d="
 const HEART='<path d="M78 74c-6-4-10-7-10-11a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 11z" fill="#ec86bf"/>';
 const PEACE='<path d="M14 92V70l-3-10m3 10l4-11" stroke="#fbf1e6" stroke-width="5" stroke-linecap="round" fill="none"/>';
 const POSES=[FACE('#a6c0ee','#dcd3f6',E.dot,Mo.smile,STAR),FACE('#f3cbf3','#dcd0fb',E.shades,Mo.grin),FACE('#bccff3','#f8d5f6',E.wink,Mo.tongue,HEART),FACE('#dcd3f6','#a6c0ee',E.happy,Mo.o,PEACE+STAR),FACE('#f8d5f6','#bccff3',E.happy,Mo.grin,HEART)];
-const boothPhotos=[1,2,3,4].map(i=>`booth/shruti-${i}.jpg`);boothPhotos.forEach(u=>{const im=new Image();im.src=u});
+const boothPhotos=[1,2,3,4].map(i=>`booth/shruti-${i}.jpg?v=2`);boothPhotos.forEach(u=>{const im=new Image();im.src=u});
 function fillStrip(){const pick=boothPhotos;
   const now=new Date(),date=now.toLocaleDateString(undefined,{day:'numeric',month:'short'});
   strip.innerHTML=pick.map((p,i)=>`<div class="shot" style="--d:${(.15+i*.22).toFixed(2)}s"><img src="${p}" alt="Shruti, photobooth shot ${i+1}"></div>`).join('')+`<p class="cap">photobooth · ${esc(date)}</p>`;
