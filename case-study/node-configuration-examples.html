@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1160px;height:564px;background:#ECEBE6;font-family:Inter,sans-serif;color:#14202B;-webkit-font-smoothing:antialiased}
+.frame{position:absolute;left:0;top:0;width:1160px;height:564px;border-radius:16px 16px 0 0;overflow:hidden;
+ background:#F6F6F4 radial-gradient(circle,#D9D9D4 1px,transparent 1.2px) 0 0/16px 16px;box-shadow:0 1px 2px rgba(20,32,43,.06),0 12px 32px rgba(20,32,43,.08)}
+.bar{height:44px;background:#fff;border-bottom:1px solid #ECECEA;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:12px}
+.bar b{font-weight:600}.pill{font-size:10px;padding:3px 7px;border-radius:6px;background:#F1F2F4;color:#5B6775}
+.wa{color:#15A34A;background:#EAF7EF}.bar .sp{flex:1}
+.btn{font-size:11px;font-weight:600;padding:6px 11px;border-radius:7px;border:1px solid #E4E5E7;background:#fff}
+.pub{background:#EE4B24;color:#fff;border-color:#EE4B24}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 18px 0;height:536px}
+.col{display:flex;flex-direction:column;gap:10px}
+.node{background:#fff;border:1.5px solid var(--c);border-radius:10px;box-shadow:0 0 0 4px var(--g);font-size:11px}
+.nh{display:flex;align-items:center;gap:8px;padding:9px 10px}
+.ic{width:24px;height:24px;border-radius:7px;background:var(--c);display:grid;place-items:center;flex:none}
+.ic svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nt{font-weight:600;font-size:12px}.ns{font-size:10px;color:#8A95A1}.num{margin-left:auto;font-size:10px;color:#8A95A1;background:#F3F4F5;padding:2px 6px;border-radius:5px}
+.panel{background:#fff;border:1px solid #E8E8E6;border-radius:12px;flex:1;overflow:hidden;box-shadow:0 8px 24px rgba(20,32,43,.07)}
+.ph{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid #F0F0EE}
+.tabs{display:flex;gap:14px;padding:8px 12px 0;font-size:10.5px;color:#8A95A1;border-bottom:1px solid #F0F0EE}
+.tabs span{padding-bottom:7px}.tabs .on{color:#EE4B24;font-weight:600;border-bottom:2px solid #EE4B24}
+.ok{margin:10px 12px 0;padding:7px 9px;border-radius:7px;background:#EAF7EF;color:#15803D;font-size:10px;font-weight:600}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.lab{font-size:10px;font-weight:600;color:#3A4652;display:flex;justify-content:space-between}.lab i{color:#EE4B24;font-style:normal}.lab em{font-style:normal;font-weight:400;color:#9AA4AE}
+.in{border:1px solid #E4E5E7;border-radius:7px;padding:7px 9px;font-size:10.5px;color:#14202B;background:#fff;line-height:1.45}
+.in.ta{min-height:54px}.v{color:#6D28D9;background:#F3EEFF;border-radius:4px;padding:0 3px}
+.meta{display:flex;justify-content:space-between;font-size:9.5px;color:#9AA4AE;margin-top:-4px}.meta b{color:#EE4B24;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:10px;padding:4px 8px;border-radius:999px;background:#F3F4F5;color:#3A4652}
+.rule{display:flex;gap:4px;align-items:center}.rule .in{padding:6px 7px;font-size:10px;flex:1}
+.and{font-size:9px;font-weight:700;color:#7C3AED;background:#F3EEFF;border-radius:5px;padding:3px 6px;align-self:flex-start}
+.out{display:flex;align-items:center;gap:6px;font-size:10px;color:#3A4652}.dot{width:7px;height:7px;border-radius:50%}
+.method{display:flex;gap:5px}.method .in:first-child{flex:none;font-weight:700;color:#0E7490}
+.test{display:flex;justify-content:space-between;align-items:center;font-size:10px}.test .g{color:#15803D;font-weight:600}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:9.5px;background:#F7F8F9;border-radius:7px;padding:7px 9px;color:#3A4652;line-height:1.5}
+.tg{display:flex;justify-content:space-between;align-items:center;font-size:10.5px}.sw{width:26px;height:15px;border-radius:9px;background:#22C55E;position:relative}.sw:after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.cap{position:absolute;bottom:0;left:0;right:0}
+</style></head><body><div class="frame">
+<div class="bar"><span style="color:#8A95A1">Studio / Chatbots /</span><b>Resale enquiry bot</b><span class="pill wa">● WhatsApp</span><span class="pill">Draft</span><span class="sp"></span><span style="font-size:10.5px;color:#15803D">✓ Saved · just now</span><span class="btn">Test flow</span><span class="btn">Save draft</span><span class="btn pub">Publish</span></div>
+<div class="row">
+
+<!-- MESSAGE -->
+<div class="col" style="--c:#16A34A;--g:#DCFCE7">
+ <div class="node"><div class="nh"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="nt">Text message</div><div class="ns">Plain text reply</div></div><span class="num">#2</span></div></div>
+ <div class="panel"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="nt">Message</div><div class="ns">What the contact sees</div></div></div>
+  <div class="tabs"><span class="on">Settings</span><span>Docs</span></div>
+  <div class="ok">✓ This block is ready</div>
+  <div class="body">
+   <div class="lab"><span>Message <i>*</i></span></div>
+   <div class="in ta">Hi <span class="v">{{first_name}}</span>! Want to see Lakeside Residences in person this week?</div>
+   <div class="meta"><b>{ } Insert variable</b><span>74 / 1024</span></div>
+   <div class="lab"><span>Attachment <em>(optional)</em></span></div>
+   <div class="in" style="color:#9AA4AE">＋ Image, video or file</div>
+   <div class="tg"><span>Show typing indicator</span><span class="sw"></span></div>
+   <div class="tg"><span>Delay before sending</span><span class="in" style="padding:4px 8px">2 s</span></div>
+  </div></div>
+</div>
+
+<!-- CONDITION -->
+<div class="col" style="--c:#7C3AED;--g:#EDE4FF">
+ <div class="node"><div class="nh"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 8v4a4 4 0 0 0 4 4h6M8 6h8"/></svg></div><div><div class="nt">Condition</div><div class="ns">If / else rules</div></div><span class="num">#4</span></div></div>
+ <div class="panel"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 8v4a4 4 0 0 0 4 4h6M8 6h8"/></svg></div><div><div class="nt">Condition</div><div class="ns">Send people down different paths</div></div></div>
+  <div class="tabs"><span class="on">Settings</span><span>Docs</span></div>
+  <div class="ok">✓ This block is ready</div>
+  <div class="body">
+   <div class="lab"><span>If all of these are true</span></div>
+   <div class="rule"><div class="in">Budget</div><div class="in">is above</div><div class="in">₹80 L</div></div>
+   <span class="and">AND</span>
+   <div class="rule"><div class="in">Location</div><div class="in">is</div><div class="in">Whitefield</div></div>
+   <div class="in" style="color:#7C3AED;font-weight:600;text-align:center">＋ Add rule</div>
+   <div class="lab"><span>Outputs</span></div>
+   <div class="out"><span class="dot" style="background:#7C3AED"></span>Match → <b style="font-weight:600">Premium projects</b> #5</div>
+   <div class="out"><span class="dot" style="background:#9AA4AE"></span>No match → <b style="font-weight:600">All projects</b> #6</div>
+  </div></div>
+</div>
+
+<!-- API / WEBHOOK -->
+<div class="col" style="--c:#0E7490;--g:#D5F3F8">
+ <div class="node"><div class="nh"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><div><div class="nt">API request</div><div class="ns">Integrations</div></div><span class="num">#7</span></div></div>
+ <div class="panel"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><div><div class="nt">API request</div><div class="ns">Fetch or send data mid-chat</div></div></div>
+  <div class="tabs"><span class="on">Settings</span><span>Docs</span></div>
+  <div class="ok">✓ This block is ready</div>
+  <div class="body">
+   <div class="lab"><span>Request <i>*</i></span></div>
+   <div class="method"><div class="in">GET</div><div class="in" style="flex:1;overflow:hidden;white-space:nowrap">api.lakeside.in/units?bhk=<span class="v">{{bhk}}</span></div></div>
+   <div class="lab"><span>Headers</span><em>1</em></div>
+   <div class="code">Authorization: Bearer ••••••••</div>
+   <div class="lab"><span>Save response to</span></div>
+   <div class="code">units.available → <span class="v">{{units}}</span></div>
+   <div class="test"><span class="btn" style="font-size:10px">▷ Test request</span><span class="g">200 OK · 312 ms</span></div>
+  </div></div>
+</div>
+
+<!-- FLOW FORM -->
+<div class="col" style="--c:#2563EB;--g:#DBE7FF">
+ <div class="node"><div class="nh"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div><div class="nt">Flow Form</div><div class="ns">Data &amp; forms</div></div><span class="num">#3</span></div></div>
+ <div class="panel"><div class="ph"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div><div class="nt">Flow Form</div><div class="ns">Collect details inside the chat</div></div></div>
+  <div class="tabs"><span class="on">Settings</span><span>Docs</span></div>
+  <div class="ok">✓ This block is ready</div>
+  <div class="body">
+   <div class="lab"><span>Form to send <i>*</i></span></div>
+   <div class="in">Site visit booking · v1 · <span style="color:#15803D">Published</span></div>
+   <div class="lab"><span>Fields collected</span><em>4</em></div>
+   <div class="chips"><span class="chip">Name</span><span class="chip">Phone</span><span class="chip">Visit date</span><span class="chip">Time slot</span></div>
+   <div class="lab"><span>Save answers to</span></div>
+   <div class="in">Leads · Site visits</div>
+   <div class="lab"><span>Outputs</span></div>
+   <div class="out"><span class="dot" style="background:#2563EB"></span>Flow Response (submitted)</div>
+   <div class="out"><span class="dot" style="background:#9AA4AE"></span>Not submitted in 24 h → Reminder</div>
+  </div></div>
+</div>
+
+</div></div></body></html>
