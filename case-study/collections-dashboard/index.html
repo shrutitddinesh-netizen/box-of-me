@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1460px;height:1000px;overflow:hidden;font-family:Inter,sans-serif;color:#14202B;-webkit-font-smoothing:antialiased;background:#F4F3EF}
+.wrap{position:absolute;inset:0;background:#F4F3EF}
+.scr{position:absolute;left:150px;top:132px;width:1160px;height:730px;background:#F6F7F9;overflow:hidden;font-size:11px}
+.bez{position:absolute;left:130px;top:110px;width:1200px;height:772px;border-radius:26px 26px 0 0;border:20px solid #1B1D22;border-bottom-width:22px;pointer-events:none;box-shadow:0 0 0 2px #3A3D44 inset}
+.cam{position:absolute;left:726px;top:118px;width:7px;height:7px;border-radius:50%;background:#2E323A}
+.base{position:absolute;left:40px;top:876px;width:1380px;height:30px;border-radius:2px 2px 22px 22px;background:linear-gradient(#5A5E66,#2B2E34 40%,#1B1D21);box-shadow:0 22px 30px -12px rgba(0,0,0,.35)}
+.notch{position:absolute;left:660px;top:876px;width:140px;height:10px;border-radius:0 0 10px 10px;background:#26292E}
+#side{position:absolute;left:0;top:0;bottom:0;width:168px;background:#1E2350;color:#C9CCE0;padding:14px 10px;font-size:10.5px}
+#side .lg{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:13px;margin-bottom:16px}
+#side .lg b{width:24px;height:24px;border-radius:7px;background:#EE4B24;display:grid;place-items:center;font-size:12px}
+#side .sec{font-size:8.5px;letter-spacing:.08em;opacity:.55;margin:12px 6px 6px}
+#side .it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px}
+#side .it i{width:11px;height:11px;border-radius:3px;border:1.6px solid currentColor;opacity:.8}
+#side .it.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+#side .bd{margin-left:auto;background:#EE4B24;color:#fff;border-radius:8px;padding:0 6px;font-size:9px}
+#main{position:absolute;left:168px;right:0;top:0;bottom:0}
+#top{height:40px;background:#fff;border-bottom:1px solid #ECEDF0;display:flex;align-items:center;padding:0 16px;gap:8px}
+.muted{color:#8A95A1}.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:999px}
+.g{background:#E7F7EE;color:#15803D}.a{background:#FFF4E5;color:#B45309}.r{background:#FDECEC;color:#C53030}.p{background:#EEE9FF;color:#6D28D9}.n{background:#F1F2F4;color:#4A5560}
+.av{width:24px;height:24px;border-radius:50%;background:linear-gradient(#FFD9C7,#FFB89A);display:grid;place-items:center;font-weight:700;color:#9A3412;font-size:10px}
+.pad{padding:16px 18px}
+.card{background:#fff;border:1px solid #ECEDF0;border-radius:10px}
+.hero{border-radius:10px;padding:16px 18px;color:#fff;background:linear-gradient(110deg,#2A1E6E,#5B3FD1 55%,#9A7BF2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.kpi{padding:11px 13px}.kpi .l{font-size:9.5px;color:#6B7480}.kpi .v{font-size:19px;font-weight:700;margin-top:3px;letter-spacing:-.02em}.kpi .d{font-size:9px;margin-top:2px}
+.up{color:#16A34A}.dn{color:#E5484D}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 0.9fr;gap:10px;margin-top:10px}
+.ttl{font-size:11.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:10.5px}th{font-size:8.5px;font-weight:600;color:#8A95A1;text-align:left;padding:8px 12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid #ECEDF0}td{padding:9px 12px;border-bottom:1px solid #F1F2F4}
+.btn{font-size:10px;font-weight:600;padding:5px 10px;border-radius:7px;border:1px solid #E3E5E8;background:#fff}
+</style></head><body><div class="wrap">
+<div class="scr">
+ <div id="side"><div class="lg"><b>W</b>WaveTrack</div>
+  <div class="it"><i></i>Setup guide</div>
+  <div class="sec">COLLECTIONS</div>
+  <div class="it on"><i></i>Overview</div><div class="it"><i></i>DPD buckets</div><div class="it"><i></i>Accounts<span class="bd">412</span></div><div class="it"><i></i>Promises to pay</div>
+  <div class="sec">ENGAGE</div>
+  <div class="it"><i></i>Reminders</div><div class="it"><i></i>Conversations<span class="bd">9</span></div><div class="it"><i></i>AI voice</div><div class="it"><i></i>Agent calls</div>
+  <div class="sec">MEASURE</div>
+  <div class="it"><i></i>Recovery analytics</div><div class="it"><i></i>Team performance</div>
+  <div class="sec">CONFIGURE</div>
+  <div class="it"><i></i>Templates</div><div class="it"><i></i>Strategies</div>
+ </div>
+ <div id="main">
+  <div id="top"><b style="font-size:12px">Overview</b><span class="sp"></span><span class="chip g">● Available</span><span class="btn">This month ▾</span><span class="av">K</span></div>
+  <div class="pad">
+   <div class="hero"><div style="font-size:9px;opacity:.8">Wednesday, 10 Dec · Lakeside Finance</div><div style="font-size:17px;font-weight:700;margin-top:3px">Good morning, Kavya</div><div style="font-size:10px;opacity:.85;margin-top:2px">86 accounts are likely to pay today. 23 promises are due this week.</div></div>
+   <div class="kpis">
+    <div class="card kpi"><div class="l">Overdue accounts</div><div class="v">2,340</div><div class="d dn">▲ 4.1% vs last month</div></div>
+    <div class="card kpi"><div class="l">Outstanding</div><div class="v">₹4.82 Cr</div><div class="d muted">across 4 DPD buckets</div></div>
+    <div class="card kpi"><div class="l">Recovered this month</div><div class="v">₹1.34 Cr</div><div class="d up">▲ 18% vs last month</div></div>
+    <div class="card kpi"><div class="l">Promises to pay</div><div class="v">412</div><div class="d muted">₹38.6 L due in 7 days</div></div>
+   </div>
+   <div class="grid">
+    <div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between"><span class="ttl">Accounts by DPD bucket</span><span class="muted" style="font-size:9px">Open a bucket →</span></div>
+     <div style="display:flex;align-items:flex-end;gap:16px;height:150px;margin-top:10px;padding:0 6px;border-bottom:1px solid #ECEDF0">
+      <div style="flex:1;text-align:center"><div class="muted" style="font-size:9px">1,120</div><div style="height:128px;background:#C4B5FD;border-radius:5px 5px 0 0;margin-top:3px"></div></div>
+      <div style="flex:1;text-align:center"><div class="muted" style="font-size:9px">412</div><div style="height:47px;background:#7C3AED;border-radius:5px 5px 0 0;margin-top:3px"></div></div>
+      <div style="flex:1;text-align:center"><div class="muted" style="font-size:9px">486</div><div style="height:56px;background:#A78BFA;border-radius:5px 5px 0 0;margin-top:3px"></div></div>
+      <div style="flex:1;text-align:center"><div class="muted" style="font-size:9px">322</div><div style="height:37px;background:#DDD6FE;border-radius:5px 5px 0 0;margin-top:3px"></div></div></div>
+     <div style="display:flex;gap:16px;padding:6px 6px 0;font-size:9.5px;font-weight:600;text-align:center"><span style="flex:1">1–30</span><span style="flex:1">31–60</span><span style="flex:1">61–90</span><span style="flex:1">90+</span></div></div>
+    <div class="card" style="padding:12px 14px"><span class="ttl">Recovered, last 30 days</span>
+     <svg width="100%" height="170" viewBox="0 0 300 170" preserveAspectRatio="none" style="margin-top:6px"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".22"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="#F1F2F4"><line x1="0" y1="40" x2="300" y2="40"/><line x1="0" y1="90" x2="300" y2="90"/><line x1="0" y1="140" x2="300" y2="140"/></g>
+      <path d="M0 130 L27 124 L54 134 L81 116 L109 120 L136 104 L163 98 L190 88 L218 82 L245 78 L272 64 L300 54 L300 170 L0 170Z" fill="url(#gr)"/>
+      <path d="M0 130 L27 124 L54 134 L81 116 L109 120 L136 104 L163 98 L190 88 L218 82 L245 78 L272 64 L300 54" fill="none" stroke="#7C3AED" stroke-width="2.2"/></svg></div>
+    <div class="card" style="padding:12px 14px"><span class="ttl" style="color:#C53030">⚠ Needs attention</span>
+     <div style="margin-top:8px;font-size:10px;display:flex;flex-direction:column;gap:9px">
+      <div style="border-bottom:1px solid #F1F2F4;padding-bottom:8px"><div class="muted" style="font-size:8.5px">ROLLING FORWARD</div><div style="display:flex;justify-content:space-between;margin-top:2px"><b style="font-weight:600">38 accounts reach 61 DPD this week</b></div></div>
+      <div style="border-bottom:1px solid #F1F2F4;padding-bottom:8px"><div class="muted" style="font-size:8.5px">PROMISES DUE TODAY</div><div style="display:flex;justify-content:space-between;margin-top:2px"><b style="font-weight:600">23 promises · ₹1.9 L</b><span style="color:#EE4B24;font-weight:600">View</span></div></div>
+      <div><div class="muted" style="font-size:8.5px">AI VOICE</div><div style="display:flex;justify-content:space-between;margin-top:2px"><b style="font-weight:600">412 calls queued · 44% answered</b></div></div></div></div>
+   </div>
+   <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-top:10px">
+    <div class="card" style="overflow:hidden"><div style="display:flex;justify-content:space-between;padding:10px 12px"><span class="ttl">Priority accounts</span><span class="chip p">Sorted by likely to pay</span></div>
+     <table><thead><tr><th>Borrower</th><th>Outstanding</th><th>DPD</th><th>Intent</th><th>Next step</th></tr></thead><tbody>
+      <tr><td><b style="font-weight:600">Ramesh Kumar</b> <span class="muted">TW-2231</span></td><td><b>₹4,200</b></td><td>32</td><td><span class="chip g">Likely to pay</span></td><td>RCS reminder</td></tr>
+      <tr><td><b style="font-weight:600">Anita Sharma</b> <span class="muted">PL-0981</span></td><td><b>₹12,750</b></td><td>35</td><td><span class="chip g">Likely to pay</span></td><td>AI voice call</td></tr>
+      <tr><td><b style="font-weight:600">Vijay Menon</b> <span class="muted">TW-1180</span></td><td><b>₹3,100</b></td><td>41</td><td><span class="chip a">Needs time</span></td><td>Offer part payment</td></tr>
+      <tr><td><b style="font-weight:600">Farah Khan</b> <span class="muted">PL-1442</span></td><td><b>₹8,900</b></td><td>38</td><td><span class="chip a">Needs time</span></td><td>WhatsApp follow-up</td></tr>
+      <tr><td><b style="font-weight:600">Meghna Rao</b> <span class="muted">PL-2210</span></td><td><b>₹15,300</b></td><td>52</td><td><span class="chip r">Dispute</span></td><td>Assign to agent</td></tr>
+      <tr><td><b style="font-weight:600">Suresh Pillai</b> <span class="muted">TW-3019</span></td><td><b>₹5,600</b></td><td>47</td><td><span class="chip n">No response</span></td><td>AI voice call</td></tr>
+     </tbody></table></div>
+    <div class="card" style="padding:12px 14px"><span class="ttl">Response by channel</span>
+     <div style="margin-top:12px;display:flex;flex-direction:column;gap:14px;font-size:10px">
+      <div><div style="display:flex;justify-content:space-between"><span>AI voice</span><b>44%</b></div><div style="height:7px;background:#F1F2F4;border-radius:4px;margin-top:5px"><div style="width:88%;height:100%;background:#7C3AED;border-radius:4px"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between"><span>WhatsApp</span><b>38%</b></div><div style="height:7px;background:#F1F2F4;border-radius:4px;margin-top:5px"><div style="width:76%;height:100%;background:#16A34A;border-radius:4px"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between"><span>RCS</span><b>31%</b></div><div style="height:7px;background:#F1F2F4;border-radius:4px;margin-top:5px"><div style="width:62%;height:100%;background:#2563EB;border-radius:4px"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between"><span>Agent calls</span><b>22%</b></div><div style="height:7px;background:#F1F2F4;border-radius:4px;margin-top:5px"><div style="width:44%;height:100%;background:#F97316;border-radius:4px"></div></div></div>
+     </div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="bez"></div><div class="cam"></div><div class="base"></div><div class="notch"></div>
+</div></body></html>
