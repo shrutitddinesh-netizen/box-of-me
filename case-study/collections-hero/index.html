@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;color:#14202B;-webkit-font-smoothing:antialiased;background:#B9A2F8 url(bg.jpg) center/cover}
+#pill{position:absolute;top:62px;left:50%;transform:translateX(-50%);height:54px;padding:0 30px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;letter-spacing:-.01em;box-shadow:0 8px 30px rgba(60,30,140,.18);white-space:nowrap}
+#pill b{color:#EE4B24;font-weight:500}
+#dots{position:absolute;top:942px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:center}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);transition:none}
+#dots i.on{width:13px;height:13px;background:#fff}
+#win{position:absolute;left:288px;top:150px;width:1344px;height:756px;border-radius:16px;overflow:hidden;background:#F6F7F9;box-shadow:0 2px 6px rgba(40,20,100,.12),0 40px 90px -30px rgba(40,20,100,.55)}
+#side{position:absolute;left:0;top:0;bottom:0;width:72px;background:#1E2350;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:20px}
+#side .lg{width:34px;height:34px;border-radius:9px;background:#EE4B24;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+#side .it{width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.45)}
+#side .it.on{border-color:#fff;background:rgba(255,255,255,.15);box-shadow:0 0 0 8px rgba(255,255,255,.08)}
+#top{position:absolute;left:72px;right:0;top:0;height:56px;background:#fff;border-bottom:1px solid #ECEDF0;display:flex;align-items:center;padding:0 24px;gap:10px;font-size:13px}
+#top .bc{color:#8A95A1}#top b{font-weight:600}#top .sp{flex:1}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(#FFD9C7,#FFB89A);display:grid;place-items:center;font-weight:700;color:#9A3412;font-size:13px}
+.scene{position:absolute;left:72px;right:0;top:56px;bottom:0;padding:24px 28px;opacity:0}
+.card{background:#fff;border:1px solid #ECEDF0;border-radius:14px;box-shadow:0 1px 2px rgba(20,32,43,.04)}
+h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.muted{color:#8A95A1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.kpi{padding:16px 18px}.kpi .l{font-size:12px;color:#6B7480}.kpi .v{font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.02em}.kpi .d{font-size:11.5px;margin-top:4px}
+.up{color:#16A34A}.dn{color:#E5484D}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.g{background:#E7F7EE;color:#15803D}.a{background:#FFF4E5;color:#B45309}.r{background:#FDECEC;color:#C53030}.p{background:#EEE9FF;color:#6D28D9}.n{background:#F1F2F4;color:#4A5560}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid #E3E5E8;background:#fff}
+.btn.pr{background:#EE4B24;border-color:#EE4B24;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font-size:11px;font-weight:600;color:#8A95A1;text-align:left;padding:10px 16px;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid #ECEDF0}
+td{padding:19px 16px;border-bottom:1px solid #F1F2F4}
+#cur{position:absolute;left:0;top:0;width:30px;height:30px;z-index:50;pointer-events:none}
+#ring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #EE4B24;z-index:49;opacity:0}
+.toast{position:absolute;right:28px;bottom:26px;background:#14202B;color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:10px;display:flex;gap:10px;align-items:center;opacity:0}
+</style></head><body>
+<div id="pill"><b id="pn">01</b><span id="pt"></span></div>
+<div id="win">
+ <div id="side"><div class="lg">W</div><div class="it"></div><div class="it on" id="nav1"></div><div class="it" id="nav2"></div><div class="it"></div><div class="it" id="nav3"></div><div class="it"></div></div>
+ <div id="top"><span class="bc">Collections /</span><b id="crumb">Overview</b><span class="sp"></span><span class="chip g">● Available</span><span class="av">K</span></div>
+
+ <!-- S1 dashboard -->
+ <div class="scene" id="s1">
+  <div style="display:flex;align-items:center;justify-content:space-between"><div><h2>Collections overview</h2><div class="muted" style="font-size:13px;margin-top:4px">Lakeside Finance · Two-wheeler and personal loans</div></div><span class="btn">This month ▾</span></div>
+  <div class="kpis">
+   <div class="card kpi"><div class="l">Overdue accounts</div><div class="v">2,340</div><div class="d dn">▲ 4.1% vs last month</div></div>
+   <div class="card kpi"><div class="l">Outstanding</div><div class="v">₹4.82 Cr</div><div class="d muted">across 4 DPD buckets</div></div>
+   <div class="card kpi"><div class="l">Recovered this month</div><div class="v">₹1.20 Cr</div><div class="d up">▲ 18% vs last month</div></div>
+   <div class="card kpi"><div class="l">Promises to pay</div><div class="v">412</div><div class="d muted">due in the next 7 days</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px">
+   <div class="card" style="padding:18px 22px;height:452px">
+    <div style="display:flex;justify-content:space-between"><b style="font-size:15px">Accounts by DPD bucket</b><span class="muted" style="font-size:12px">Click a bucket to open it</span></div>
+    <div id="bars" style="display:flex;align-items:flex-end;gap:34px;height:340px;margin-top:22px;padding:0 20px;border-bottom:1px solid #ECEDF0"></div>
+    <div style="display:flex;gap:34px;padding:10px 20px 0;font-size:12.5px" id="barl"></div>
+   </div>
+   <div class="card" style="padding:18px 22px;height:452px">
+    <b style="font-size:15px">Response by channel</b>
+    <div id="chans" style="margin-top:26px;display:flex;flex-direction:column;gap:34px"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- S2 accounts -->
+ <div class="scene" id="s2">
+  <div style="display:flex;align-items:center;justify-content:space-between"><div><h2>31–60 DPD <span class="muted" style="font-weight:500">· 412 accounts</span></h2><div class="muted" style="font-size:13px;margin-top:4px">Strategy: WhatsApp or RCS nudge first, AI voice if no reply in 48 h</div></div>
+   <div style="display:flex;gap:8px"><span class="btn">Intent: All ▾</span><span class="btn" style="border-color:#C4B5FD;color:#6D28D9">Sort: Likely to pay ↓</span></div></div>
+  <div class="card" style="margin-top:18px;overflow:hidden"><table><thead><tr><th>Borrower</th><th>Loan</th><th>Outstanding</th><th>DPD</th><th>Intent</th><th>Last attempt</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </div>
+
+ <!-- S3 borrower -->
+ <div class="scene" id="s3">
+  <div style="display:grid;grid-template-columns:330px 1fr 300px;gap:16px;height:100%">
+   <div class="card" style="padding:22px">
+    <div style="display:flex;gap:14px;align-items:center"><div class="av" style="width:52px;height:52px;font-size:20px">R</div><div><div style="font-size:18px;font-weight:700">Ramesh Kumar</div><div class="muted" style="font-size:12.5px">Two-wheeler loan · TW-2231</div></div></div>
+    <div style="margin-top:18px"><span class="chip g">● Likely to pay</span> <span class="chip a">31–60 DPD</span></div>
+    <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px" class="muted">
+     <div>EMI<div style="font-size:18px;font-weight:700;color:#14202B;margin-top:3px">₹4,200</div></div><div>Days past due<div style="font-size:18px;font-weight:700;color:#14202B;margin-top:3px">32</div></div>
+     <div>Due date<div style="font-size:15px;font-weight:600;color:#14202B;margin-top:3px">8 Nov</div></div><div>Preferred channel<div style="font-size:15px;font-weight:600;color:#14202B;margin-top:3px">WhatsApp</div></div>
+     <div>Outstanding<div style="font-size:15px;font-weight:600;color:#14202B;margin-top:3px">₹4,200</div></div><div>Assigned to<div style="font-size:15px;font-weight:600;color:#14202B;margin-top:3px">Kavya</div></div>
+    </div>
+   </div>
+   <div class="card" style="padding:22px"><b style="font-size:15px">Timeline</b><div class="muted" style="font-size:12px;margin-top:3px">Every attempt on this account, in one place</div><div id="tl" style="margin-top:18px;display:flex;flex-direction:column;gap:12px"></div></div>
+   <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px"><b style="font-size:15px">Next step</b><div class="muted" style="font-size:12.5px;line-height:1.5">No reply to SMS or calls. Borrower usually replies on WhatsApp within an hour.</div>
+    <span class="btn pr" id="sendbtn" style="justify-content:center;margin-top:6px">Send reminder</span><span class="btn" style="justify-content:center">Call with AI voice</span><span class="btn" style="justify-content:center">Assign to an agent</span></div>
+  </div>
+  <div id="dim" style="position:absolute;inset:0;background:rgba(20,32,43,.28);opacity:0"></div>
+  <div id="drawer" class="card" style="position:absolute;top:0;right:0;bottom:0;width:470px;border-radius:0;padding:24px;transform:translateX(100%);box-shadow:-20px 0 40px rgba(20,32,43,.12)">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Send reminder</b><span class="muted">✕</span></div>
+   <div class="muted" style="font-size:12px;margin-top:4px">To Ramesh Kumar · +91 98•• ••• 231</div>
+   <div style="margin-top:18px;font-size:12px;font-weight:600">Channel</div>
+   <div style="display:flex;margin-top:8px;border:1px solid #E3E5E8;border-radius:10px;padding:4px;gap:4px;font-size:13px;font-weight:600"><span id="ch1" style="flex:1;text-align:center;padding:8px;border-radius:7px">WhatsApp</span><span id="ch2" style="flex:1;text-align:center;padding:8px;border-radius:7px">RCS</span></div>
+   <div style="margin-top:14px;font-size:12px;font-weight:600">Template</div>
+   <div style="margin-top:8px;border:1px solid #E3E5E8;border-radius:10px;padding:10px 12px;font-size:13px">EMI reminder · with pay link <span class="chip g" style="float:right;font-size:10px">Approved</span></div>
+   <div style="margin:18px auto 0;width:250px;height:300px;border-radius:26px;background:#14202B;padding:10px">
+    <div style="background:#F2F3F7;border-radius:18px;height:100%;padding:14px 12px;font-size:11.5px">
+     <div style="font-weight:700;font-size:11px;color:#6B7480">Lakeside Finance ✓</div>
+     <div id="rcs" style="margin-top:10px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08)">
+      <div style="height:62px;background:linear-gradient(120deg,#C4B5FD,#F9A8D4)"></div>
+      <div style="padding:10px"><b>Your EMI of ₹4,200 is overdue</b><div class="muted" style="margin-top:3px;font-size:10.5px">Due 8 Nov · Two-wheeler loan TW-2231</div></div>
+      <div style="border-top:1px solid #EEE;text-align:center;padding:7px;color:#2563EB;font-weight:700">Pay now</div><div style="border-top:1px solid #EEE;text-align:center;padding:7px;color:#2563EB;font-weight:700">I need more time</div>
+     </div>
+    </div></div>
+   <span class="btn pr" id="dsend" style="position:absolute;left:24px;right:24px;bottom:24px;justify-content:center">Send on RCS</span>
+  </div>
+  <div class="toast" id="toast"><span style="color:#4ADE80">✓</span>Reminder sent on RCS · logged to timeline</div>
+ </div>
+
+ <!-- S5 AI voice -->
+ <div class="scene" id="s5">
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;height:100%">
+   <div class="card" style="padding:24px;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:12px"><span class="chip r" id="live">● Live</span><b style="font-size:17px">AI voice reminder · Ramesh Kumar</b><span class="sp" style="flex:1"></span><span id="timer" style="font-variant-numeric:tabular-nums;font-weight:600;font-size:15px">00:00</span></div>
+    <div id="wave" style="display:flex;align-items:center;gap:4px;height:70px;margin:18px 0 10px"></div>
+    <div id="tr" style="display:flex;flex-direction:column;gap:12px;margin-top:6px"></div>
+   </div>
+   <div class="card" style="padding:22px"><b style="font-size:15px">Call outcome</b><div class="muted" style="font-size:12px;margin-top:3px">Captured by the AI agent, saved to the account</div>
+    <div id="oc" style="margin-top:18px;display:flex;flex-direction:column;gap:12px"></div></div>
+  </div>
+ </div>
+
+ <!-- S6 analytics -->
+ <div class="scene" id="s6">
+  <div style="display:flex;align-items:center;justify-content:space-between"><h2>Recovery analytics</h2><span class="btn">Last 30 days ▾</span></div>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+   <div class="card kpi"><div class="l">Recovered this month</div><div class="v" id="rec">₹1.20 Cr</div><div class="d up">▲ vs last month</div></div>
+   <div class="card kpi"><div class="l">Promises kept</div><div class="v" id="pk">71%</div><div class="d muted">of promises due this week</div></div>
+   <div class="card kpi"><div class="l">Rolled to 61–90</div><div class="v" id="roll">9.8%</div><div class="d up">▼ fewer accounts slipping</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px">
+   <div class="card" style="padding:18px 22px;height:462px"><b style="font-size:15px">Amount recovered</b>
+    <svg width="680" height="390" style="margin-top:14px" viewBox="0 0 680 300" preserveAspectRatio="none"><g stroke="#F1F2F4">
+     <line x1="0" y1="60" x2="680" y2="60"/><line x1="0" y1="140" x2="680" y2="140"/><line x1="0" y1="220" x2="680" y2="220"/></g>
+     <path id="area" d="" fill="url(#gr)"/><path id="line" d="" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+     <defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".25"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs></svg></div>
+   <div class="card" style="padding:18px 22px;height:462px"><b style="font-size:15px">Recovered by channel</b><div id="rch" style="margin-top:30px;display:flex;flex-direction:column;gap:40px"></div></div>
+  </div>
+ </div>
+</div>
+<div id="ring"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22 L15.5 20.6 L12.2 14.3 L19 14.3 Z" fill="#14202B" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div id="dots"></div>
+<script>
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, lerp=(a,b,t)=>a+(b-a)*t
+const P=(a,b,t)=>ease(cl((t-a)/(b-a)))
+const STEPS=["See the overdue portfolio","Open a DPD bucket","Check the borrower’s history","Send a reminder on RCS","Let AI voice follow up","Watch recovery move"]
+const SD=4.2, N=6
+$('dots').innerHTML=STEPS.map(()=>'<i></i>').join('')
+// build static pieces
+const B=[["1–30",1120],["31–60",412],["61–90",486],["90+",322]]
+$('bars').innerHTML=B.map((b,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div class="muted" style="font-size:12.5px;font-weight:600;margin-bottom:6px" id="bv${i}">${b[1].toLocaleString('en-IN')}</div><div id="b${i}" style="width:100%;border-radius:8px 8px 0 0;background:${['#C4B5FD','#7C3AED','#A78BFA','#DDD6FE'][i]}"></div></div>`).join('')
+$('barl').innerHTML=B.map(b=>`<div style="flex:1;text-align:center;font-weight:600">${b[0]} DPD</div>`).join('')
+const C=[["AI voice",44,'#7C3AED'],["WhatsApp",38,'#16A34A'],["RCS",31,'#2563EB'],["Agent calls",22,'#F97316']]
+$('chans').innerHTML=C.map((c,i)=>`<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>${c[0]}</span><b>${c[1]}%</b></div><div style="height:10px;background:#F1F2F4;border-radius:5px;margin-top:7px"><div id="c${i}" style="height:100%;border-radius:5px;background:${c[2]};width:0"></div></div></div>`).join('')
+const R=[["Ramesh Kumar","TW-2231","₹4,200",32,'g',"Likely to pay","SMS · no reply"],["Anita Sharma","PL-0981","₹12,750",35,'g',"Likely to pay","Call · no answer"],["Vijay Menon","TW-1180","₹3,100",41,'a',"Needs time","WhatsApp · replied"],["Farah Khan","PL-1442","₹8,900",38,'a',"Needs time","RCS · opened"],["Suresh Pillai","TW-3019","₹5,600",47,'n',"No response","Call · no answer"],["Meghna Rao","PL-2210","₹15,300",52,'r',"Dispute","Agent call · 4 min"],["Arjun Das","TW-0877","₹2,950",56,'n',"No response","SMS · no reply"],["Kiran Joshi","PL-3307","₹6,400",58,'a',"Needs time","WhatsApp · opened"]]
+$('rows').innerHTML=R.map((r,i)=>`<tr id="r${i}"><td><div style="display:flex;gap:10px;align-items:center"><span class="av" style="width:28px;height:28px;font-size:12px">${r[0][0]}</span><b style="font-weight:600">${r[0]}</b></div></td><td class="muted">${r[1]}</td><td style="font-weight:600">${r[2]}</td><td>${r[3]}</td><td><span class="chip ${r[4]}">${r[5]}</span></td><td class="muted">${r[6]}</td></tr>`).join('')
+const TL=[["8 Nov","EMI missed","n","Loan system"],["11 Nov","Bulk SMS reminder","n","No reply"],["14 Nov","Agent call · Kavya","r","No answer"],["Today","Suggested: WhatsApp or RCS reminder","p","Likely to pay"]]
+$('tl').innerHTML=TL.map((t,i)=>`<div id="t${i}" style="display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #F0F1F3;border-radius:10px"><span class="muted" style="width:52px;font-size:12px">${t[0]}</span><b style="font-weight:600;font-size:13.5px;flex:1">${t[1]}</b><span class="chip ${t[2]}">${t[3]}</span></div>`).join('')
+$('wave').innerHTML=Array.from({length:64},(_,i)=>`<i id="w${i}" style="width:5px;border-radius:3px;background:#C4B5FD;height:6px"></i>`).join('')
+const TR=[["AI agent","Hi Ramesh, this is Lakeside Finance about your two-wheeler EMI of ₹4,200.",'#F3EEFF'],["Ramesh","Yes, I know. I’ll pay on Friday, my salary comes on Thursday.",'#F1F2F4'],["AI agent","Thanks, Ramesh. I’ve noted Friday. I’ll send the payment link on Thursday evening.",'#F3EEFF']]
+$('tr').innerHTML=TR.map((t,i)=>`<div id="tr${i}" style="max-width:78%;${i==1?'align-self:flex-end;':''}background:${t[2]};border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45"><div style="font-size:11px;font-weight:700;color:${i==1?'#4A5560':'#6D28D9'};margin-bottom:3px">${t[0]}</div><span></span></div>`).join('')
+const OC=[["Intent","Promise to pay",'g'],["Amount","₹4,200",'n'],["Date","Friday, 12 Dec",'n'],["Next step","Payment link · Thu 6 pm",'p']]
+$('oc').innerHTML=OC.map((o,i)=>`<div id="o${i}" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #F0F1F3;border-radius:10px;font-size:13px"><span class="muted">${o[0]}</span><span class="chip ${o[2]}">${o[1]}</span></div>`).join('')+`<div id="o4" style="margin-top:6px;padding:12px 14px;border-radius:10px;background:#E7F7EE;color:#15803D;font-weight:600;font-size:13px">✓ Logged to Ramesh’s timeline</div>`
+const RC=[["WhatsApp & RCS",46,'#16A34A'],["AI voice",31,'#7C3AED'],["Agent calls",23,'#F97316']]
+$('rch').innerHTML=RC.map((c,i)=>`<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>${c[0]}</span><b>${c[1]}%</b></div><div style="height:12px;background:#F1F2F4;border-radius:6px;margin-top:8px"><div id="rc${i}" style="height:100%;border-radius:6px;background:${c[2]};width:0"></div></div></div>`).join('')
+const pts=[160,150,170,140,150,128,120,104,96,90,74,62]
+function linePath(k){const n=pts.length,dx=680/(n-1);let d='';for(let i=0;i<n;i++){const x=i*dx,y=pts[i]+30;d+=(i?'L':'M')+x.toFixed(1)+' '+y}return d}
+$('line').setAttribute('d',linePath());$('area').setAttribute('d',linePath()+' L680 300 L0 300 Z')
+const LL=$('line').getTotalLength();$('line').style.strokeDasharray=LL
+// window coords -> page coords
+const WX=288,WY=150
+function cursorAt(x,y){$('cur').style.transform=`translate(${WX+x-4}px,${WY+y-2}px)`}
+function ring(x,y,t){const o=t<=0||t>=1?0:1-t;$('ring').style.opacity=o;const s=.4+t*.9;$('ring').style.transform=`translate(${WX+x-28}px,${WY+y-28}px) scale(${s})`}
+function typeIn(el,txt,t){el.textContent=txt.slice(0,Math.round(txt.length*cl(t)))}
+// cursor keyframes per scene (window coords)
+function E(id,dx=0,dy=0){const r=document.getElementById(id).getBoundingClientRect();return[r.left+r.width/2-WX+dx,r.top+r.height/2-WY+dy]}
+const K=S=>({1:[[0,1050,640],[1.2,1050,640],[3.0,'b1',0,-20],[4.2,'b1',0,-20]],
+ 2:[[0,'b1',0,-20],[1.4,'r0',-380,0],[4.2,'r0',-380,0]],
+ 3:[[0,'r0',-380,0],[1.8,'sendbtn',30,6],[4.2,'sendbtn',30,6]],
+ 4:[[0,'sendbtn',30,6],[0.9,'ch2',10,4],[1.5,'ch2',10,4],[2.6,'dsend',20,4],[4.2,'dsend',20,4]],
+ 5:[[0,'dsend',20,4],[4.2,1240,650]],6:[[0,1240,650],[4.2,900,520]]})[S]
+function resolve(list){return list.map(k=>typeof k[1]==='string'?[k[0],...E(k[1],k[2]||0,k[3]||0)]:k)}
+function kf(list,t){list=resolve(list);if(t<=list[0][0])return list[0].slice(1);for(let i=1;i<list.length;i++){if(t<=list[i][0]){const a=list[i-1],b=list[i],u=ease((t-a[0])/(b[0]-a[0]));return[lerp(a[1],b[1],u),lerp(a[2],b[2],u)]}}return list[list.length-1].slice(1)}
+const CLICK={1:3.3,2:3.3,3:3.45,4:[1.2,3.0]}
+window.render=function(T){
+ const si=Math.min(N-1,Math.floor(T/SD)), lt=T-si*SD, S=si+1
+ // pill + dots
+ $('pn').textContent='0'+S; $('pt').textContent=STEPS[si]
+ const pf=cl(lt/0.35); $('pill').style.opacity=si==0&&T<.35?pf:1
+ $('pill').style.transform=`translateX(-50%) translateY(${(1-ease(cl(lt/.4)))*-8}px)`
+ ;[...$('dots').children].forEach((d,i)=>d.className=i==si?'on':'')
+ // scenes visibility (s3 hosts steps 3+4)
+ const vis={s1:S==1,s2:S==2,s3:S==3||S==4,s5:S==5,s6:S==6}
+ for(const id in vis){const el=$(id);let o=vis[id]?1:0;
+  if(vis[id]&&!(id=='s3'&&S==4)) o=cl(lt/.35); el.style.opacity=o; el.style.transform=`translateY(${vis[id]&&!(id=='s3'&&S==4)?(1-ease(cl(lt/.45)))*10:0}px)`}
+ $('crumb').textContent=['Overview','31–60 DPD','Ramesh Kumar','Ramesh Kumar','Ramesh Kumar · AI voice','Analytics'][si]
+ $('nav1').className='it'+(S<=4?' on':''); $('nav3').className='it'+(S==6?' on':''); $('nav2').className='it'+(S==5?' on':'')
+ // S1
+ if(S==1){B.forEach((b,i)=>{$('b'+i).style.height=(b[1]/1120*280*P(.2+i*.12,1.1+i*.12,lt))+'px'})
+  C.forEach((c,i)=>$('c'+i).style.width=(c[1]/50*100*P(.5+i*.1,1.4+i*.1,lt))+'%')
+  const hov=lt>2.7; $('b1').style.boxShadow=hov?'0 0 0 4px #EDE9FE':'none'; $('b1').style.filter=hov?'brightness(1.08)':'none'}
+ // S2
+ if(S==2){R.forEach((r,i)=>{const e=$('r'+i),u=P(.1+i*.08,.6+i*.08,lt);e.style.opacity=u;e.style.transform=`translateY(${(1-u)*10}px)`;e.style.background=(i==0&&lt>2.0)?'#F7F4FF':'transparent'})}
+ // S3/S4
+ if(S==3||S==4){TL.forEach((x,i)=>{const e=$('t'+i),u=S==4?1:P(.3+i*.35,.8+i*.35,lt);e.style.opacity=u;e.style.transform=`translateX(${(1-u)*-12}px)`;if(i==3)e.style.borderColor=u>=1?'#C4B5FD':'#F0F1F3'})
+  $('sendbtn').style.transform=(S==3&&lt>3.45&&lt<3.7)?'scale(.96)':'none'
+  const d=S==4?P(0,.5,lt):0; $('drawer').style.transform=`translateX(${(1-d)*100}%)`; $('dim').style.opacity=d
+  const rcs=S==4&&lt>1.25; $('ch1').style.background=rcs?'transparent':'#EEE9FF';$('ch1').style.color=rcs?'#4A5560':'#6D28D9';$('ch2').style.background=rcs?'#EEE9FF':'transparent';$('ch2').style.color=rcs?'#6D28D9':'#4A5560'
+  $('rcs').style.opacity=S==4?P(1.3,1.8,lt):0
+  $('dsend').style.transform=(S==4&&lt>3.0&&lt<3.25)?'scale(.97)':'none'
+  const to=S==4?P(3.2,3.5,lt):0;$('toast').style.opacity=to;$('toast').style.transform=`translateY(${(1-to)*10}px)`}
+ // S5
+ if(S==5){const sec=Math.floor(lt/4.2*48);$('timer').textContent='00:'+String(sec).padStart(2,'0');$('live').style.opacity=(Math.floor(lt*2)%2)?.55:1
+  for(let i=0;i<64;i++){const h=8+Math.abs(Math.sin(i*.55+lt*7)*Math.sin(i*.17+lt*3))*54*(lt<3.4?1:.25);$('w'+i).style.height=h+'px';$('w'+i).style.background=i%9<5?'#A78BFA':'#C4B5FD'}
+  TR.forEach((t,i)=>{const s=.2+i*1.15,e=$('tr'+i);e.style.opacity=lt>s?1:0;typeIn(e.lastChild,t[1],(lt-s)/0.9)})
+  OC.forEach((o,i)=>{const u=P(2.6+i*.2,3.0+i*.2,lt);$('o'+i).style.opacity=u;$('o'+i).style.transform=`translateX(${(1-u)*14}px)`});const u=P(3.5,3.8,lt);$('o4').style.opacity=u}
+ // S6
+ if(S==6){const u=P(.3,3.2,lt);$('line').style.strokeDashoffset=LL*(1-u);$('area').style.opacity=u
+  $('rec').textContent='₹'+(1.20+0.14*P(.6,3.4,lt)).toFixed(2)+' Cr';$('pk').textContent=Math.round(71+7*P(.6,3.4,lt))+'%';$('roll').textContent=(9.8-2.1*P(.6,3.4,lt)).toFixed(1)+'%'
+  RC.forEach((c,i)=>$('rc'+i).style.width=(c[1]/50*100*P(.4+i*.15,1.4+i*.15,lt))+'%')}
+ // cursor
+ const [cx,cy]=kf(K(S),lt); cursorAt(cx,cy)
+ let ct=-1;const ck=CLICK[S];const cs=Array.isArray(ck)?ck:(ck?[ck]:[]);cs.forEach(c=>{if(lt>=c&&lt<c+.45)ct=(lt-c)/.45});ring(cx+4,cy+4,ct)
+ $('cur').style.transform+=` scale(${ct>0&&ct<.3?.88:1})`
+}
+render(0)
+</script></body></html>
