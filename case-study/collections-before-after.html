@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:768px;height:512px;font-family:Inter,sans-serif;color:#14202B;-webkit-font-smoothing:antialiased;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 100%,#FF9A3D 0%,transparent 55%),radial-gradient(90% 80% at 100% 100%,#F48FA0 0%,transparent 60%),linear-gradient(180deg,#FFE3CC,#FFC9B5)}
+.card{position:absolute;left:40px;right:40px;top:56px;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 20px 50px -20px rgba(120,40,0,.35)}
+h1{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.sub{position:absolute;top:48px;left:0;right:0;text-align:center;font-size:10.5px;color:#6B7480}
+.tag{font-size:7px;font-weight:700;letter-spacing:.08em;color:#8A95A1;border:1px solid #E4E5E7;border-radius:999px;padding:2px 6px;background:#fff;display:inline-block;margin-bottom:4px}
+.w{position:absolute}
+.box{background:#fff;border-radius:9px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 20px -8px rgba(0,0,0,.18);overflow:hidden;font-size:8px}
+.hd{padding:5px 8px;font-weight:600;font-size:8.5px;display:flex;align-items:center;gap:5px}
+.dots3:before{content:"● ● ●";font-size:5px;letter-spacing:1px;opacity:.5;margin-right:4px}
+.r{display:flex;justify-content:space-between;padding:3px 8px;border-top:1px solid #F1F1F1;font-size:7.5px}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.x{position:absolute;width:15px;height:15px;border-radius:50%;border:1.5px solid #E5484D;color:#E5484D;background:#fff;display:grid;place-items:center;font-size:9px;font-weight:700;line-height:1}
+.warn{position:absolute;font-size:7.5px;font-weight:600;color:#C2410C;background:#FFF1EC;border:1px solid #FFD2C2;border-radius:999px;padding:3px 8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(#FFD9C7,#FFB89A);display:grid;place-items:center;font-weight:700;font-size:12px;color:#9A3412;margin:0 auto 4px}
+.mod{background:#fff;border:1px solid #EFEFED;border-radius:10px;box-shadow:0 8px 20px -10px rgba(0,0,0,.18);padding:8px 10px;width:150px}
+.mod .t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:9.5px}
+.mod .i{width:18px;height:18px;border-radius:6px;background:#FFF1EC;display:grid;place-items:center;font-size:9px}
+.mod .s{font-size:7.5px;color:#8A95A1;margin:2px 0 5px 24px}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-left:24px}.chips span{font-size:7px;background:#F5F5F3;border:1px solid #EBEBE8;border-radius:999px;padding:2px 6px}
+.hub{background:#1F2A5A;color:#fff;border-radius:14px;padding:12px 14px;width:200px;box-shadow:0 16px 36px -14px rgba(20,30,80,.6)}
+.hub .logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.hub .logo b{width:20px;height:20px;border-radius:6px;background:#EE4B24;display:grid;place-items:center;font-size:11px}
+.hub .d{font-size:8px;opacity:.8;margin:5px 0 8px;line-height:1.4}
+.acct{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 8px;font-size:8px}
+.acct .n{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;font-size:8.5px;white-space:nowrap}
+.pill{font-size:6.5px;font-weight:700;border-radius:999px;padding:2px 5px}
+</style></head><body>
+<div class="bg"></div>
+<div class="card" id="c"></div>
+<script>
+const after=location.search.includes('after');const c=document.getElementById('c')
+if(!after){c.innerHTML=`
+<h1>Four tools. No shared history.</h1><div class="sub">Every attempt on an overdue account lived somewhere different.</div>
+<div class="w" style="left:26px;top:86px;width:190px"><span class="tag">ACCOUNTS</span><div class="box"><div class="hd dots3" style="background:#E8F5EC;color:#166534">overdue_accounts_v4.xlsx</div>
+<div class="r mono"><span>Ramesh K · TW-2231</span><span>₹4,200</span></div><div class="r mono"><span>Anita S · PL-0981</span><span>₹12,750</span></div><div class="r mono"><span>Vijay M · TW-1180</span><span>₹3,100</span></div><div class="r mono" style="color:#9AA4AE"><span>… 2,337 more rows</span><span>sorted by due date</span></div></div></div>
+<div class="w" style="left:26px;top:200px;width:190px"><span class="tag">CALLING</span><div class="box" style="background:#1C232B;color:#fff"><div class="hd dots3">Dialer · call log</div>
+<div class="r" style="border-color:#2C343D"><span style="color:#FF6B6B">No answer</span><span>Ramesh · 10:12</span></div><div class="r" style="border-color:#2C343D"><span style="color:#FF6B6B">No answer</span><span>Ramesh · 14:40</span></div><div class="r" style="border-color:#2C343D"><span style="color:#FF6B6B">No answer</span><span>Ramesh · 18:05</span></div></div></div>
+<div class="w" style="left:26px;top:310px;width:190px"><span class="tag">REMINDERS</span><div class="box"><div class="hd dots3" style="background:#ECEEF1">Bulk SMS portal</div>
+<div class="r"><span>“Your EMI is overdue. Pay now.”</span><span style="color:#9AA4AE">no reply</span></div><div class="r"><span>Sent to 2,340 numbers</span><span style="color:#9AA4AE">no link</span></div></div></div>
+<div class="w" style="right:26px;top:150px;width:170px"><span class="tag">AN AGENT’S OWN PHONE</span><div class="box"><div class="hd" style="background:#0F7A5A;color:#fff">WhatsApp · Ramesh</div>
+<div style="padding:7px 8px;background:#EFE9E1"><div style="background:#fff;border-radius:6px;padding:4px 6px;font-size:7.5px;width:85%">I’ll pay on Friday, salary comes Thursday.</div><div style="font-size:6.5px;color:#8A95A1;margin-top:3px">Seen only by Kavya</div></div></div></div>
+<div class="w" style="left:330px;top:170px;width:90px;text-align:center"><div class="avatar">R</div><div style="font-weight:700;font-size:9.5px">Ramesh</div><div style="font-size:7.5px;color:#8A95A1">32 days past due</div></div>
+<svg class="w" style="left:0;top:0" width="688" height="456"><g fill="none" stroke="#B9BEC5" stroke-width="1.2" stroke-dasharray="4 4"><path d="M216 120 C 280 120, 300 170, 335 185"/><path d="M216 235 C 270 235, 300 210, 335 200"/><path d="M216 340 C 290 340, 320 260, 360 225"/><path d="M492 200 C 460 200, 440 195, 413 192"/></g></svg>
+<div class="x" style="left:282px;top:140px">×</div><div class="x" style="left:275px;top:218px">×</div><div class="x" style="left:300px;top:292px">×</div><div class="x" style="left:448px;top:190px">×</div>
+<div class="warn" style="left:300px;top:250px">Nobody knows what he was already told</div>
+<div class="w" style="right:26px;top:330px;width:170px"><span class="tag">REPORTING</span><div class="box"><div class="hd dots3" style="background:#ECEEF1">Weekly recovery report</div><div class="r"><span>Recovered</span><span>₹ ?</span></div><div class="r"><span>Which attempt worked</span><span style="color:#E5484D">unknown</span></div></div></div>
+`}else{c.innerHTML=`
+<h1>One account. Every attempt.</h1><div class="sub">DPD, intent, outreach and recovery, connected in one collections workspace.</div>
+<div class="w" style="left:26px;top:96px"><div class="mod"><div class="t"><span class="i">▤</span>DPD buckets</div><div class="s">Match the strategy to the stage</div><div class="chips"><span>1–30</span><span>31–60</span><span>61–90</span><span>90+</span></div></div></div>
+<div class="w" style="left:26px;top:200px"><div class="mod"><div class="t"><span class="i">◎</span>Borrower intent</div><div class="s">Work the likeliest cases first</div><div class="chips"><span>Will pay</span><span>Needs time</span><span>Dispute</span></div></div></div>
+<div class="w" style="left:26px;top:304px"><div class="mod"><div class="t"><span class="i">✉</span>WhatsApp &amp; RCS</div><div class="s">Reminders with pay-now actions</div><div class="chips"><span>Reminders</span><span>Pay now</span><span>Replies</span></div></div></div>
+<div class="w" style="left:244px;top:150px"><div class="hub"><div class="logo"><b>M</b>Collections</div><div class="d">One workspace for the portfolio, each borrower and every channel.</div>
+<div class="acct"><div class="n"><span>Ramesh · TW-2231</span><span class="pill" style="background:#22C55E33;color:#86EFAC">Promise to pay</span></div><div style="opacity:.7;margin-top:2px">32 DPD · ₹4,200 · AI call logged · Fri</div></div></div></div>
+<div class="w" style="right:26px;top:96px"><div class="mod"><div class="t"><span class="i">☎</span>AI voice &amp; calling</div><div class="s">Routine reminders run themselves</div><div class="chips"><span>AI voice</span><span>Agent calls</span></div></div></div>
+<div class="w" style="right:26px;top:200px"><div class="mod"><div class="t"><span class="i">↺</span>Borrower timeline</div><div class="s">Every attempt and outcome</div><div class="chips"><span>Messages</span><span>Calls</span><span>Promises</span></div></div></div>
+<div class="w" style="right:26px;top:304px"><div class="mod"><div class="t"><span class="i">▥</span>Recovery analytics</div><div class="s">By bucket, channel and team</div><div class="chips"><span>Recovered</span><span>Roll rates</span></div></div></div>
+<svg class="w" style="left:0;top:0" width="688" height="456"><g fill="none" stroke="#EE4B24" stroke-width="1.4"><path d="M176 130 C 215 130, 225 175, 244 180"/><path d="M176 235 L 244 225"/><path d="M176 340 C 215 340, 225 270, 244 260"/><path d="M444 180 C 475 175, 480 130, 512 130"/><path d="M444 225 L 512 235"/><path d="M444 260 C 475 270, 480 340, 512 340"/></g>
+<g fill="#fff" stroke="#EE4B24" stroke-width="1.4"><circle cx="176" cy="130" r="3"/><circle cx="176" cy="235" r="3"/><circle cx="176" cy="340" r="3"/><circle cx="512" cy="130" r="3"/><circle cx="512" cy="235" r="3"/><circle cx="512" cy="340" r="3"/></g></svg>
+`}
+</script></body></html>
