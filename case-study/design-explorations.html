@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1160px;height:564px;background:#ECEBE6;font-family:Inter,sans-serif;color:#14202B;-webkit-font-smoothing:antialiased}
+.fig{position:absolute;inset:0;border-radius:16px 16px 0 0;overflow:hidden;background:#F2F2F0;box-shadow:0 1px 2px rgba(20,32,43,.06),0 12px 32px rgba(20,32,43,.08)}
+.tb{height:36px;background:#2C2C2C;display:flex;align-items:center;gap:14px;padding:0 14px;color:#fff;font-size:11px}
+.tb .f{width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,#F24E1E 0 33%,#A259FF 33% 66%,#1ABCFE 66%)}
+.tb .t{opacity:.85}.tb .sp{flex:1}.tb .z{opacity:.6}.tb .sh{background:#0D99FF;border-radius:5px;padding:4px 10px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:16px 22px 0;height:528px}
+.col{display:flex;flex-direction:column;gap:6px}
+.sec{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7480;display:flex;align-items:center;gap:6px}
+.sec:before{content:"#";color:#A0A6AD;font-weight:500}
+.lbl{font-size:10px;color:#7E8790;display:flex;align-items:center;gap:6px;margin-top:4px}
+.tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+.old{background:#E6E6E3;color:#6B7480}.new{background:#E6F4EA;color:#15803D}
+.fr{background:#fff;border-radius:6px;box-shadow:0 0 0 1px #E2E2DF;position:relative;overflow:hidden}
+.fr.e{height:150px;filter:saturate(.35);opacity:.92}
+.fr.r{height:196px;box-shadow:0 0 0 1.5px #0D99FF}
+.fr.r:after{content:"";position:absolute;inset:0;border:0}
+.sel{position:absolute;width:6px;height:6px;background:#fff;border:1.5px solid #0D99FF}
+.note{background:#FFE58F;border-radius:4px;padding:8px 10px;font-size:11px;line-height:1.35;color:#3A2F00;box-shadow:0 2px 6px rgba(0,0,0,.08);transform:rotate(-1.2deg);margin-top:6px}
+.note b{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;color:#7A5B00}
+/* mini UI atoms */
+.dots{background:#FAFAF9 radial-gradient(circle,#DEDED9 .8px,transparent 1px) 0 0/10px 10px}
+.nd{position:absolute;background:#fff;border:1.2px solid var(--c,#D5D8DC);border-radius:6px;font-size:8px;padding:4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nd b{display:flex;align-items:center;gap:4px;font-size:8.5px}
+.ic{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block;flex:none}
+.ln{position:absolute;border-color:#9AA4AE}
+.step{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #EEE;font-size:8.5px}
+.step i{width:14px;height:14px;border-radius:50%;background:#E5E7EA;display:grid;place-items:center;font-style:normal;font-size:7px;font-weight:700;color:#6B7480}
+.fld{height:12px;border:1px solid #E4E5E7;border-radius:3px;margin:3px 0 5px;background:#fff}
+.fl{font-size:7.5px;color:#6B7480}
+.cat{font-size:7px;font-weight:700;letter-spacing:.05em;color:#9AA4AE;margin:6px 0 3px}
+.blk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:31%;margin:0 1% 4px 0;padding:4px 0;border:1px solid #EEE;border-radius:4px;font-size:6.5px}
+.blk .ic{width:11px;height:11px}
+.li{font-size:8px;padding:3px 6px;border-bottom:1px solid #F1F1F1;color:#4A5560}
+</style></head><body><div class="fig">
+<div class="tb"><span class="f"></span><span class="t">MsgKart Studio / <b>Chatbot builder · explorations</b></span><span class="sp"></span><span class="z">42%</span><span class="sh">Share</span></div>
+<div class="cols">
+
+<!-- CANVAS -->
+<div class="col">
+ <div class="sec">Canvas</div>
+ <div class="lbl"><span class="tag old">EARLIER</span>v1 · Linear step list</div>
+ <div class="fr e">
+  <div class="step"><i>1</i>Trigger · keyword “visit”</div>
+  <div class="step"><i>2</i>Message · Welcome</div>
+  <div class="step"><i>3</i>Buttons · 3 replies</div>
+  <div class="step"><i>4</i>If “Book a visit” → go to step 7</div>
+  <div class="step"><i>5</i>If “Talk to agent” → go to step 9</div>
+  <div class="step"><i>6</i>Message · …</div>
+ </div>
+ <div class="lbl"><span class="tag new">REFINED</span>v4 · Node canvas with minimap</div>
+ <div class="fr r dots">
+  <div class="nd" style="--c:#EF4444;left:10px;top:22px;width:82px"><b><span class="ic"></span>When this happens</b><span style="color:#9AA4AE">Keyword “visit”</span></div>
+  <div class="nd" style="--c:#16A34A;left:112px;top:12px;width:92px"><b><span class="ic"></span>Welcome</b><div style="border-top:1px solid #EEE;margin-top:3px;padding-top:2px">Book a site visit</div><div>Talk to an agent</div></div>
+  <div class="nd" style="--c:#2563EB;left:226px;top:8px;width:82px"><b><span class="ic"></span>Flow Form</b><span style="color:#9AA4AE">Site visit booking</span></div>
+  <div class="nd" style="--c:#F97316;left:226px;top:78px;width:82px"><b><span class="ic"></span>Hand off to agent</b><span style="color:#9AA4AE">Sales · Bengaluru</span></div>
+  <svg style="position:absolute;inset:0" width="330" height="196"><g fill="none" stroke-width="1.4"><path d="M92 36 C102 36,102 30,112 30" stroke="#EF4444"/><path d="M204 46 C215 46,215 22,226 22" stroke="#16A34A"/><path d="M204 56 C215 56,215 92,226 92" stroke="#16A34A"/></g></svg>
+  <div style="position:absolute;right:8px;bottom:8px;width:62px;height:40px;background:#fff;border:1px solid #E4E5E7;border-radius:4px"><div style="position:absolute;left:8px;top:8px;width:46px;height:22px;border:1.5px solid #EF4444;border-radius:2px"></div></div>
+  <div style="position:absolute;left:8px;bottom:8px;font-size:8px;background:#fff;border:1px solid #E4E5E7;border-radius:4px;padding:3px 6px;color:#6B7480">−  100%  +   ⌕ Find in flow</div>
+  <span class="sel" style="left:-3px;top:-3px"></span><span class="sel" style="right:-3px;top:-3px"></span><span class="sel" style="left:-3px;bottom:-3px"></span><span class="sel" style="right:-3px;bottom:-3px"></span>
+ </div>
+ <div class="note"><b>Decision</b>Branches made the list unreadable. Show the flow as a graph, with search and a minimap for long flows.</div>
+</div>
+
+<!-- NODE LIBRARY -->
+<div class="col">
+ <div class="sec">Node library</div>
+ <div class="lbl"><span class="tag old">EARLIER</span>v1 · One flat list</div>
+ <div class="fr e" style="padding:4px 0">
+  <div class="li">Text message</div><div class="li">API request</div><div class="li">Quick reply buttons</div><div class="li">Custom block</div><div class="li">Condition</div><div class="li">Webhook</div><div class="li">Flow Form</div><div class="li">AI agent</div><div class="li" style="color:#9AA4AE">… 6 more</div>
+ </div>
+ <div class="lbl"><span class="tag new">REFINED</span>v3 · Grouped by purpose, searchable</div>
+ <div class="fr r" style="padding:8px 10px">
+  <div style="height:16px;border:1px solid #E4E5E7;border-radius:4px;font-size:7.5px;color:#9AA4AE;padding:3px 6px">⌕ Search 32 blocks</div>
+  <div class="cat">CONVERSATION</div>
+  <div><span class="blk"><span class="ic" style="--c:#16A34A"></span>Text message</span><span class="blk"><span class="ic" style="--c:#16A34A"></span>Quick replies</span><span class="blk"><span class="ic" style="--c:#16A34A"></span>User input</span></div>
+  <div class="cat">LOGIC &amp; ROUTING</div>
+  <div><span class="blk"><span class="ic" style="--c:#7C3AED"></span>Condition</span><span class="blk"><span class="ic" style="--c:#EF4444"></span>Trigger</span><span class="blk"><span class="ic" style="--c:#7C3AED"></span>Transition Flow</span></div>
+  <div class="cat">INTEGRATIONS · DATA · ADVANCED</div>
+  <div><span class="blk"><span class="ic" style="--c:#0E7490"></span>API</span><span class="blk"><span class="ic" style="--c:#2563EB"></span>Flow Form</span><span class="blk"><span class="ic" style="--c:#DB2777"></span>AI agent</span></div>
+  <span class="sel" style="left:-3px;top:-3px"></span><span class="sel" style="right:-3px;top:-3px"></span><span class="sel" style="left:-3px;bottom:-3px"></span><span class="sel" style="right:-3px;bottom:-3px"></span>
+ </div>
+ <div class="note" style="transform:rotate(1deg)"><b>Decision</b>People couldn’t tell what blocks did. Group them by job, colour-code each group and add search.</div>
+</div>
+
+<!-- CONFIG PANEL -->
+<div class="col">
+ <div class="sec">Configuration panel</div>
+ <div class="lbl"><span class="tag old">EARLIER</span>v2 · Settings inside the node</div>
+ <div class="fr e dots">
+  <div class="nd" style="--c:#2563EB;left:30px;top:10px;width:150px;padding:6px 8px"><b><span class="ic"></span>Flow Form</b>
+   <div class="fl" style="margin-top:4px">Form</div><div class="fld"></div><div class="fl">Header</div><div class="fld"></div><div class="fl">Body</div><div class="fld" style="height:20px"></div><div class="fl">Button</div><div class="fld"></div></div>
+  <div class="nd" style="--c:#16A34A;left:200px;top:30px;width:80px;opacity:.6"><b><span class="ic"></span>Welcome</b></div>
+ </div>
+ <div class="lbl"><span class="tag new">REFINED</span>v5 · Side panel, required vs optional</div>
+ <div class="fr r" style="display:flex">
+  <div class="dots" style="flex:1;position:relative"><div class="nd" style="--c:#2563EB;left:12px;top:30px;width:80px;box-shadow:0 0 0 3px #DBE7FF"><b><span class="ic"></span>Flow Form</b><span style="color:#15803D">✓ Ready</span></div></div>
+  <div style="width:62%;border-left:1px solid #EEE;padding:8px 10px">
+   <div style="font-size:9px;font-weight:600;display:flex;align-items:center;gap:4px"><span class="ic" style="--c:#2563EB"></span>Flow Form</div>
+   <div style="font-size:7.5px;background:#EAF7EF;color:#15803D;border-radius:3px;padding:3px 5px;margin:6px 0;font-weight:600">✓ This block is ready</div>
+   <div class="fl">Form to send <span style="color:#EE4B24">*</span></div><div class="fld"></div>
+   <div class="fl">Header <span style="color:#B0B7BE">(optional)</span></div><div class="fld"></div>
+   <div class="fl">Body <span style="color:#EE4B24">*</span></div><div class="fld" style="height:20px"></div>
+   <div class="fl">Button text <span style="color:#EE4B24">*</span> <span style="float:right;color:#B0B7BE">12 / 20</span></div><div class="fld"></div>
+  </div>
+  <span class="sel" style="left:-3px;top:-3px"></span><span class="sel" style="right:-3px;top:-3px"></span><span class="sel" style="left:-3px;bottom:-3px"></span><span class="sel" style="right:-3px;bottom:-3px"></span>
+ </div>
+ <div class="note" style="transform:rotate(-.6deg)"><b>Decision</b>Open nodes buried the flow. Move settings to a side panel, and mark required fields and channel limits.</div>
+</div>
+
+</div></div></body></html>
