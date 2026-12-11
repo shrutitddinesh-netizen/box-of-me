@@ -32,6 +32,8 @@ type Props = {
     cardHeight: number
     radius: number
     cardFill: string
+    sizing: "media" | "fixed"
+    fit: "cover" | "contain"
     pauseOnHover: boolean
     hoverSpeed: number
     draggable: boolean
@@ -52,6 +54,8 @@ export default function InfiniteCarousel(props: Props) {
         cardHeight = 500,
         radius = 40,
         cardFill = "#FFFFFF",
+        sizing = "media",
+        fit = "cover",
         pauseOnHover = true,
         hoverSpeed = 0.15,
         draggable = true,
@@ -72,6 +76,12 @@ export default function InfiniteCarousel(props: Props) {
     const [setWidth, setSetWidth] = useState(0)
     const [wrapWidth, setWrapWidth] = useState(0)
     const [grabbing, setGrabbing] = useState(false)
+    // Natural width/height of each media item, shared by every copy so the loop never jumps
+    const [aspects, setAspects] = useState<Record<number, number>>({})
+    const onAspect = React.useCallback((i: number, a: number) => {
+        if (!a || !isFinite(a)) return
+        setAspects((prev) => (Math.abs((prev[i] || 0) - a) < 0.001 ? prev : { ...prev, [i]: a }))
+    }, [])
 
     // Shared motion state, read by the frame loop and written by pointer handlers
     const m = useRef({
@@ -100,7 +110,7 @@ export default function InfiniteCarousel(props: Props) {
         ro.observe(wrap)
         ro.observe(set)
         return () => ro.disconnect()
-    }, [items.length, slots.length, cardWidth, gap])
+    }, [items.length, slots.length, cardWidth, cardHeight, gap, sizing])
 
     // One frame loop: linear drift, eased hover slow-down, drag and throw momentum
     useEffect(() => {
@@ -212,8 +222,15 @@ export default function InfiniteCarousel(props: Props) {
         : (items.length ? items : PLACEHOLDERS).map((item, i) => (
               <Card
                   key={i}
+                  index={i}
                   item={item}
-                  width={cardWidth}
+                  width={
+                      sizing === "media"
+                          ? Math.round(cardHeight * (aspects[i] || urlAspect(item) || cardWidth / cardHeight))
+                          : cardWidth
+                  }
+                  fit={sizing === "media" ? "cover" : fit}
+                  onAspect={onAspect}
                   height={cardHeight}
                   radius={radius}
                   fill={item.fill || cardFill}
@@ -266,15 +283,21 @@ export default function InfiniteCarousel(props: Props) {
 }
 
 function Card({
+    index,
     item,
     width,
+    fit,
+    onAspect,
     height,
     radius,
     fill,
     playing,
 }: {
+    index: number
     item: Media
     width: number
+    fit: "cover" | "contain"
+    onAspect: (i: number, a: number) => void
     height: number
     radius: number
     fill: string
@@ -306,7 +329,11 @@ function Card({
             playsInline
             preload="metadata"
             aria-label={item.alt}
-            style={fillStyle}
+            onLoadedMetadata={(e) => {
+                const v = e.currentTarget
+                onAspect(index, v.videoWidth / v.videoHeight)
+            }}
+            style={{ ...fillStyle, objectFit: fit }}
         />
     ) : item.image?.src ? (
         <img
@@ -314,9 +341,13 @@ function Card({
             srcSet={item.image.srcSet}
             sizes={`${width}px`}
             alt={item.alt || item.image.alt || ""}
-            loading="lazy"
+            decoding="async"
             draggable={false}
-            style={fillStyle}
+            onLoad={(e) => {
+                const im = e.currentTarget
+                onAspect(index, im.naturalWidth / im.naturalHeight)
+            }}
+            style={{ ...fillStyle, objectFit: fit }}
         />
     ) : (
         <span style={{ font: "500 15px/1.4 Inter, system-ui, sans-serif", color: "#9A9A94" }}>
@@ -355,6 +386,14 @@ const fillStyle: React.CSSProperties = {
     height: "100%",
     objectFit: "cover",
     display: "block",
+}
+
+// Framer asset URLs often carry ?width=&height= — use them so cards have the right shape before media loads
+function urlAspect(item: Media): number {
+    const u = item.video || item.image?.src || ""
+    const w = /[?&]width=(\d+)/.exec(u)
+    const h = /[?&]height=(\d+)/.exec(u)
+    return w && h ? +w[1] / +h[1] : 0
 }
 
 const PLACEHOLDERS: Media[] = [
@@ -407,7 +446,33 @@ addPropertyControls(InfiniteCarousel, {
         defaultValue: 0.15,
         hidden: (p: Props) => !p.pauseOnHover,
     },
-    cardWidth: { type: ControlType.Number, title: "Card width", min: 120, max: 1200, step: 10, defaultValue: 500 },
+    sizing: {
+        type: ControlType.Enum,
+        title: "Card size",
+        options: ["media", "fixed"],
+        optionTitles: ["Fit media", "Fixed"],
+        displaySegmentedControl: true,
+        defaultValue: "media",
+        description: "Fit media: each card takes its image or video's own shape at the card height, so nothing is cropped.",
+    },
+    fit: {
+        type: ControlType.Enum,
+        title: "Fit",
+        options: ["cover", "contain"],
+        optionTitles: ["Fill", "Fit"],
+        displaySegmentedControl: true,
+        defaultValue: "cover",
+        hidden: (p: Props) => p.sizing !== "fixed",
+    },
+    cardWidth: {
+        type: ControlType.Number,
+        title: "Card width",
+        min: 120,
+        max: 1200,
+        step: 10,
+        defaultValue: 500,
+        hidden: (p: Props) => p.sizing !== "fixed",
+    },
     cardHeight: { type: ControlType.Number, title: "Card height", min: 120, max: 1200, step: 10, defaultValue: 500 },
     radius: { type: ControlType.Number, title: "Radius", min: 0, max: 120, defaultValue: 40 },
     gap: { type: ControlType.Number, title: "Gap", min: 0, max: 120, defaultValue: 20 },
